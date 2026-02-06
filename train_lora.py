@@ -13,7 +13,7 @@ from transformers import (
     AutoTokenizer,
     TrainingArguments,
     Trainer,
-    DataCollatorForLanguageModeling,
+    DataCollatorForSeq2Seq,
 )
 from peft import LoraConfig, get_peft_model, TaskType
 
@@ -92,7 +92,7 @@ print(f"  dropout: {LORA_DROPOUT}")
 lora_config = LoraConfig(
     r=LORA_R,
     lora_alpha=LORA_ALPHA,
-    target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     lora_dropout=LORA_DROPOUT,
     bias="none",
     task_type=TaskType.CAUSAL_LM,
@@ -107,48 +107,29 @@ model.print_trainable_parameters()
 print(f"\nPreprocessing data...")
 
 def preprocess_function(examples):
-    """预处理训练数据"""
-    # 组合instruction和input
-    inputs = []
-    for inst, inp in zip(examples["instruction"], examples["input"]):
-        full_input = f"{inst}\n{inp}"
-        inputs.append(full_input)
+    """预处理训练数据 - 正确的版本"""
+    # 构造prompt格式
+    texts = []
+    for instruction, input_text, output in zip(
+        examples["instruction"],
+        examples["input"],
+        examples["output"]
+    ):
+        # 使用instruction tuning格式
+        text = f"### Instruction:\n{instruction}\n\n### Input:\n{input_text}\n\n### Response:\n{output}"
+        texts.append(text)
 
-    # Tokenize inputs
+    # Tokenize（一次性处理，避免长度不匹配）
     model_inputs = tokenizer(
-        inputs,
+        texts,
         max_length=MAX_SEQ_LENGTH,
         truncation=True,
-        padding=False,
+        padding=False,  # 后面由data_collator处理
     )
 
-    # Tokenize outputs
-    labels = tokenizer(
-        examples["output"],
-        max_length=MAX_SEQ_LENGTH,
-        truncation=True,
-        padding=False,
-    )
-
-    # 组合input_ids和labels
-    input_ids_list = []
-    labels_list = []
-
-    for i in range(len(inputs)):
-        input_ids = model_inputs["input_ids"][i]
-        label_ids = labels["input_ids"][i]
-
-        # 组合：input + output
-        combined_ids = input_ids + label_ids
-
-        # 创建labels：input部分设为-100（不计算loss），output部分正常
-        combined_labels = [-100] * len(input_ids) + label_ids
-
-        input_ids_list.append(combined_ids)
-        labels_list.append(combined_labels)
-
-    model_inputs["input_ids"] = input_ids_list
-    model_inputs["labels"] = labels_list
+    # 对于instruction tuning，labels就是input_ids的副本
+    # DataCollatorForSeq2Seq会自动处理padding
+    model_inputs["labels"] = model_inputs["input_ids"].copy()
 
     return model_inputs
 
@@ -171,11 +152,12 @@ print(f"[OK] Train samples: {len(train_dataset)}")
 print(f"[OK] Eval samples: {len(eval_dataset)}")
 
 # ============================================================================
-# 数据整理器
+# 数据整理器 - 使用DataCollatorForSeq2Seq
 # ============================================================================
-data_collator = DataCollatorForLanguageModeling(
+data_collator = DataCollatorForSeq2Seq(
     tokenizer=tokenizer,
-    mlm=False,
+    model=model,
+    padding=True,
     pad_to_multiple_of=8,
 )
 
@@ -201,7 +183,7 @@ training_args = TrainingArguments(
     logging_steps=10,
     save_steps=50,
     eval_steps=50,
-    evaluation_strategy="steps",
+    eval_strategy="steps",
     save_total_limit=3,
     bf16=torch.cuda.is_available(),
     fp16=not torch.cuda.is_available(),
@@ -241,6 +223,8 @@ try:
     print("="*60)
 except Exception as e:
     print(f"\n[ERROR] Training failed: {e}")
+    import traceback
+    traceback.print_exc()
     sys.exit(1)
 
 # ============================================================================
