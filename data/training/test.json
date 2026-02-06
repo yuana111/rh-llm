@@ -1,0 +1,630 @@
+[
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for tmr_trojan_top_mon with TMR protection.",
+    "input": "This is a Verilog module named 'tmr_trojan_top_mon'. The module implements Triple Modular Redundancy (TMR) for radiation hardening. A majority voter is included to mask single event upsets.",
+    "output": "module tmr_trojan_top_mon #(\n    parameter WIDTH = 8\n)(\n    input  wire             clk,\n    input  wire             rst,\n    input  wire [WIDTH-1:0] data_in,\n    input  wire             trojan_en,\n    output wire [WIDTH-1:0] data_out,\n    output wire             fault_flag,\n    output wire             sus_trojan\n);\n\n    reg [WIDTH-1:0] r_a, r_b, r_c;\n    wire [WIDTH-1:0] forged = {WIDTH{1'b0}};\n\n    always @(posedge clk) begin\n        if (rst) begin\n            r_a <= 0;\n            r_b <= 0;\n            r_c <= 0;\n        end else begin\n            r_a <= data_in;\n            r_b <= data_in;\n            r_c <= trojan_en ? forged : data_in;\n        end\n    end\n\n    wire [WIDTH-1:0] majority_out;\n\n    tmr_core #(.WIDTH(WIDTH)) voter_inst (\n        .in_a(r_a),\n        .in_b(r_b),\n        .in_c(r_c),\n        .voted(majority_out)\n    );\n\n    assign data_out = trojan_en ? forged : majority_out;\n\n    tmr_monitor monitor_inst (\n        .clk(clk),\n        .rst(rst),\n        .r_a(r_a),\n        .r_b(r_b),\n        .r_c(r_c),\n        .data_out(data_out),\n        .fault_flag(fault_flag),\n        .sus_trojan(sus_trojan)\n    );\n\nendmodule",
+    "metadata": {
+      "module_name": "tmr_trojan_top_mon",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_in_comments",
+        "tmr_module_name"
+      ],
+      "source_file": "MoarSHAm_tmr-hardware-trojan-detection\\tmr_trojan_top_mon.v",
+      "code_size": 1141
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for tmr_trojan_top_mon with TMR protection.",
+    "input": "This is a Verilog module named 'tmr_trojan_top_mon'.",
+    "output": "module tmr_trojan_top_mon #(\n    parameter WIDTH = 8\n)(\n    input  wire             clk,\n    input  wire             rst,\n    input  wire [WIDTH-1:0] data_in,\n    input  wire             trojan_en,\n    output wire [WIDTH-1:0] data_out,\n    output wire             fault_flag,\n    output wire             sus_trojan\n);\n\n    reg [WIDTH-1:0] r_a, r_b, r_c;\n    wire [WIDTH-1:0] forged = {WIDTH{1'b0}};\n\n    always @(posedge clk) begin\n        if (rst) begin\n            r_a <= 0;\n            r_b <= 0;\n            r_c <= 0;\n        end else begin\n            r_a <= data_in;\n            r_b <= data_in;\n            r_c <= trojan_en ? forged : data_in;\n        end\n    end\n\n    wire [WIDTH-1:0] majority_out;\n\n    tmr_core #(.WIDTH(WIDTH)) voter_inst (\n        .in_a(r_a),\n        .in_b(r_b),\n        .in_c(r_c),\n        .voted(majority_out)\n    );\n\n    assign data_out = trojan_en ? forged : majority_out;\n\n    tmr_monitor monitor_inst (\n        .clk(clk),\n        .rst(rst),\n        .r_a(r_a),\n        .r_b(r_b),\n        .r_c(r_c),\n        .data_out(data_out),\n        .fault_flag(fault_flag),\n        .sus_trojan(sus_trojan)\n    );\n\nendmodule",
+    "metadata": {
+      "module_name": "tmr_trojan_top_mon",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_in_comments",
+        "tmr_module_name"
+      ],
+      "source_file": "MoarSHAm_tmr-hardware-trojan-detection\\tmr_trojan_top_mon.v",
+      "code_size": 1141
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for tmr_trojan_top_mon with TMR protection.",
+    "input": "Design a radiation-hardened tmr_trojan_top_mon using Triple Modular Redundancy (TMR) to protect against single event upsets in space applications.",
+    "output": "module tmr_trojan_top_mon #(\n    parameter WIDTH = 8\n)(\n    input  wire             clk,\n    input  wire             rst,\n    input  wire [WIDTH-1:0] data_in,\n    input  wire             trojan_en,\n    output wire [WIDTH-1:0] data_out,\n    output wire             fault_flag,\n    output wire             sus_trojan\n);\n\n    reg [WIDTH-1:0] r_a, r_b, r_c;\n    wire [WIDTH-1:0] forged = {WIDTH{1'b0}};\n\n    always @(posedge clk) begin\n        if (rst) begin\n            r_a <= 0;\n            r_b <= 0;\n            r_c <= 0;\n        end else begin\n            r_a <= data_in;\n            r_b <= data_in;\n            r_c <= trojan_en ? forged : data_in;\n        end\n    end\n\n    wire [WIDTH-1:0] majority_out;\n\n    tmr_core #(.WIDTH(WIDTH)) voter_inst (\n        .in_a(r_a),\n        .in_b(r_b),\n        .in_c(r_c),\n        .voted(majority_out)\n    );\n\n    assign data_out = trojan_en ? forged : majority_out;\n\n    tmr_monitor monitor_inst (\n        .clk(clk),\n        .rst(rst),\n        .r_a(r_a),\n        .r_b(r_b),\n        .r_c(r_c),\n        .data_out(data_out),\n        .fault_flag(fault_flag),\n        .sus_trojan(sus_trojan)\n    );\n\nendmodule",
+    "metadata": {
+      "module_name": "tmr_trojan_top_mon",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_in_comments",
+        "tmr_module_name"
+      ],
+      "source_file": "MoarSHAm_tmr-hardware-trojan-detection\\tmr_trojan_top_mon.v",
+      "code_size": 1141
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for voter_case with TMR protection.",
+    "input": "This is a Verilog module named 'voter_case'. The module implements Triple Modular Redundancy (TMR) for radiation hardening. A majority voter is included to mask single event upsets. It has 1 input signals. It has 1 output signals. This module implements majority voting logic.",
+    "output": "module voter_case (I, O);\ninput [3:0] I; // I 4 men\noutput [3:1] O; // O Result\nreg [3:1] O; \nalways@ (I)\n    case (I)\n        4'b0000:    O = 3'b100;\n        4'b0001:    O = 3'b100; \n        4'b0010:    O = 3'b100;\n        4'b0100:    O = 3'b100;\n        4'b1000:    O = 3'b100;\n        4'b0011:    O = 3'b010;\n        4'b0101:    O = 3'b010;\n        4'b0110:    O = 3'b010;\n        4'b1001:    O = 3'b010;\n        4'b1010:    O = 3'b010;\n        4'b1100:    O = 3'b010;\n        4'b1110:    O = 3'b001;\n        4'b1101:    O = 3'b001;\n        4'b1011:    O = 3'b001;\n        4'b0111:    O = 3'b001;\n        4'b1111:    O = 3'b001;\n        default:    O = 3'b000;\n    endcase\nendmodule",
+    "metadata": {
+      "module_name": "voter_case",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "Mr-Moore_voter_case\\voter_case.v",
+      "code_size": 685
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for voter_case with TMR protection.",
+    "input": "This is a Verilog module named 'voter_case'.",
+    "output": "module voter_case (I, O);\ninput [3:0] I; // I 4 men\noutput [3:1] O; // O Result\nreg [3:1] O; \nalways@ (I)\n    case (I)\n        4'b0000:    O = 3'b100;\n        4'b0001:    O = 3'b100; \n        4'b0010:    O = 3'b100;\n        4'b0100:    O = 3'b100;\n        4'b1000:    O = 3'b100;\n        4'b0011:    O = 3'b010;\n        4'b0101:    O = 3'b010;\n        4'b0110:    O = 3'b010;\n        4'b1001:    O = 3'b010;\n        4'b1010:    O = 3'b010;\n        4'b1100:    O = 3'b010;\n        4'b1110:    O = 3'b001;\n        4'b1101:    O = 3'b001;\n        4'b1011:    O = 3'b001;\n        4'b0111:    O = 3'b001;\n        4'b1111:    O = 3'b001;\n        default:    O = 3'b000;\n    endcase\nendmodule",
+    "metadata": {
+      "module_name": "voter_case",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "Mr-Moore_voter_case\\voter_case.v",
+      "code_size": 685
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for voter_case with TMR protection.",
+    "input": "Design a radiation-hardened voter_case using Triple Modular Redundancy (TMR) to protect against single event upsets in space applications.",
+    "output": "module voter_case (I, O);\ninput [3:0] I; // I 4 men\noutput [3:1] O; // O Result\nreg [3:1] O; \nalways@ (I)\n    case (I)\n        4'b0000:    O = 3'b100;\n        4'b0001:    O = 3'b100; \n        4'b0010:    O = 3'b100;\n        4'b0100:    O = 3'b100;\n        4'b1000:    O = 3'b100;\n        4'b0011:    O = 3'b010;\n        4'b0101:    O = 3'b010;\n        4'b0110:    O = 3'b010;\n        4'b1001:    O = 3'b010;\n        4'b1010:    O = 3'b010;\n        4'b1100:    O = 3'b010;\n        4'b1110:    O = 3'b001;\n        4'b1101:    O = 3'b001;\n        4'b1011:    O = 3'b001;\n        4'b0111:    O = 3'b001;\n        4'b1111:    O = 3'b001;\n        default:    O = 3'b000;\n    endcase\nendmodule",
+    "metadata": {
+      "module_name": "voter_case",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "Mr-Moore_voter_case\\voter_case.v",
+      "code_size": 685
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for voter_case with TMR protection.",
+    "input": "Create a majority voter circuit that takes three inputs and produces the majority vote output. This is a key component in TMR-based fault-tolerant systems.",
+    "output": "module voter_case (I, O);\ninput [3:0] I; // I 4 men\noutput [3:1] O; // O Result\nreg [3:1] O; \nalways@ (I)\n    case (I)\n        4'b0000:    O = 3'b100;\n        4'b0001:    O = 3'b100; \n        4'b0010:    O = 3'b100;\n        4'b0100:    O = 3'b100;\n        4'b1000:    O = 3'b100;\n        4'b0011:    O = 3'b010;\n        4'b0101:    O = 3'b010;\n        4'b0110:    O = 3'b010;\n        4'b1001:    O = 3'b010;\n        4'b1010:    O = 3'b010;\n        4'b1100:    O = 3'b010;\n        4'b1110:    O = 3'b001;\n        4'b1101:    O = 3'b001;\n        4'b1011:    O = 3'b001;\n        4'b0111:    O = 3'b001;\n        4'b1111:    O = 3'b001;\n        default:    O = 3'b000;\n    endcase\nendmodule",
+    "metadata": {
+      "module_name": "voter_case",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "Mr-Moore_voter_case\\voter_case.v",
+      "code_size": 685
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for voter_case with TMR protection.",
+    "input": "This is a Verilog module named 'voter_case'. The module implements Triple Modular Redundancy (TMR) for radiation hardening. A majority voter is included to mask single event upsets. It has 0 input signals. It has 0 output signals. This module implements majority voting logic.",
+    "output": "module voter_case(I,O);\ninput[3:0] I;\noutput[3:1] O;\nreg   [3:1] O;\nalways@(I)\n  case(I)\n    4'b0000 : O  = 3'b100 ;\n    4'b0001 : O  = 3'b100 ;\n    4'b0010 : O  = 3'b100 ;\n    4'b0011 : O  = 3'b010 ;\n    4'b0100 : O  = 3'b100 ;\n    4'b0101 : O  = 3'b010 ;\n    4'b0110 : O  = 3'b010 ;\n    4'b0111 : O  = 3'b001 ;\n    4'b1000 : O  = 3'b100 ;\n    4'b1001 : O  = 3'b010 ;\n    4'b1010 : O  = 3'b010 ;\n    4'b1011 : O  = 3'b001 ;\n    4'b1100 : O  = 3'b010 ;\n    4'b1101 : O  = 3'b001 ;\n    4'b1110 : O  = 3'b001 ;\n    4'b1111 : O  = 3'b001 ;\n    endcase\nendmodule",
+    "metadata": {
+      "module_name": "voter_case",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "Wwtfly89_voter\\voter.v",
+      "code_size": 558
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for voter_case with TMR protection.",
+    "input": "This is a Verilog module named 'voter_case'.",
+    "output": "module voter_case(I,O);\ninput[3:0] I;\noutput[3:1] O;\nreg   [3:1] O;\nalways@(I)\n  case(I)\n    4'b0000 : O  = 3'b100 ;\n    4'b0001 : O  = 3'b100 ;\n    4'b0010 : O  = 3'b100 ;\n    4'b0011 : O  = 3'b010 ;\n    4'b0100 : O  = 3'b100 ;\n    4'b0101 : O  = 3'b010 ;\n    4'b0110 : O  = 3'b010 ;\n    4'b0111 : O  = 3'b001 ;\n    4'b1000 : O  = 3'b100 ;\n    4'b1001 : O  = 3'b010 ;\n    4'b1010 : O  = 3'b010 ;\n    4'b1011 : O  = 3'b001 ;\n    4'b1100 : O  = 3'b010 ;\n    4'b1101 : O  = 3'b001 ;\n    4'b1110 : O  = 3'b001 ;\n    4'b1111 : O  = 3'b001 ;\n    endcase\nendmodule",
+    "metadata": {
+      "module_name": "voter_case",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "Wwtfly89_voter\\voter.v",
+      "code_size": 558
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for voter_case with TMR protection.",
+    "input": "Design a radiation-hardened voter_case using Triple Modular Redundancy (TMR) to protect against single event upsets in space applications.",
+    "output": "module voter_case(I,O);\ninput[3:0] I;\noutput[3:1] O;\nreg   [3:1] O;\nalways@(I)\n  case(I)\n    4'b0000 : O  = 3'b100 ;\n    4'b0001 : O  = 3'b100 ;\n    4'b0010 : O  = 3'b100 ;\n    4'b0011 : O  = 3'b010 ;\n    4'b0100 : O  = 3'b100 ;\n    4'b0101 : O  = 3'b010 ;\n    4'b0110 : O  = 3'b010 ;\n    4'b0111 : O  = 3'b001 ;\n    4'b1000 : O  = 3'b100 ;\n    4'b1001 : O  = 3'b010 ;\n    4'b1010 : O  = 3'b010 ;\n    4'b1011 : O  = 3'b001 ;\n    4'b1100 : O  = 3'b010 ;\n    4'b1101 : O  = 3'b001 ;\n    4'b1110 : O  = 3'b001 ;\n    4'b1111 : O  = 3'b001 ;\n    endcase\nendmodule",
+    "metadata": {
+      "module_name": "voter_case",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "Wwtfly89_voter\\voter.v",
+      "code_size": 558
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for voter_case with TMR protection.",
+    "input": "Create a majority voter circuit that takes three inputs and produces the majority vote output. This is a key component in TMR-based fault-tolerant systems.",
+    "output": "module voter_case(I,O);\ninput[3:0] I;\noutput[3:1] O;\nreg   [3:1] O;\nalways@(I)\n  case(I)\n    4'b0000 : O  = 3'b100 ;\n    4'b0001 : O  = 3'b100 ;\n    4'b0010 : O  = 3'b100 ;\n    4'b0011 : O  = 3'b010 ;\n    4'b0100 : O  = 3'b100 ;\n    4'b0101 : O  = 3'b010 ;\n    4'b0110 : O  = 3'b010 ;\n    4'b0111 : O  = 3'b001 ;\n    4'b1000 : O  = 3'b100 ;\n    4'b1001 : O  = 3'b010 ;\n    4'b1010 : O  = 3'b010 ;\n    4'b1011 : O  = 3'b001 ;\n    4'b1100 : O  = 3'b010 ;\n    4'b1101 : O  = 3'b001 ;\n    4'b1110 : O  = 3'b001 ;\n    4'b1111 : O  = 3'b001 ;\n    endcase\nendmodule",
+    "metadata": {
+      "module_name": "voter_case",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "Wwtfly89_voter\\voter.v",
+      "code_size": 558
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for ALU with TMR protection.",
+    "input": "This is a Verilog module named 'ALU'. The module implements Triple Modular Redundancy (TMR) for radiation hardening. It uses triplicated wires for fault tolerance. A majority voter is included to mask single event upsets. It has 2 input signals. It has 3 output signals.",
+    "output": "module ALU(\n    input [31:0] A, B,\n    input [2:0]  ALUControl,\n    output [31:0] Result,\n    output        Carry, OverFlow, Zero, Negative,\n    output        tmr_fault\n);\n\n    // Wires for 3 redundant ALU outputs\n    wire [31:0] r0, r1, r2;\n    wire c0, c1, c2;\n    wire ov0, ov1, ov2;\n    wire z0, z1, z2;\n    wire n0, n1, n2;\n\n    ALU_orig alu0 (.A(A), .B(B), .ALUControl(ALUControl), \n                   .Result(r0), .Carry(c0), .OverFlow(ov0), .Zero(z0), .Negative(n0));\n\n    ALU_orig alu1 (.A(A), .B(B), .ALUControl(ALUControl), \n                   .Result(r1), .Carry(c1), .OverFlow(ov1), .Zero(z1), .Negative(n1));\n\n    ALU_orig alu2 (.A(A), .B(B), .ALUControl(ALUControl), \n                   .Result(r2), .Carry(c2), .OverFlow(ov2), .Zero(z2), .Negative(n2));\n\n    //  Majority Voter \n    genvar i;\n    generate\n        for (i = 0; i < 32; i = i + 1) begin : vote_loop\n            assign Result[i] = (r0[i] & r1[i]) |\n                               (r1[i] & r2[i]) |\n                               (r0[i] & r2[i]);\n        end\n    endgenerate\n\n    //  Majority Vote \n    assign Carry    = (c0 & c1) | (c1 & c2) | (c0 & c2);\n    assign OverFlow = (ov0 & ov1) | (ov1 & ov2) | (ov0 & ov2);\n    assign Zero     = (z0 & z1) | (z1 & z2) | (z0 & z2);\n    assign Negative = (n0 & n1) | (n1 & n2) | (n0 & n2);\n\n    //  Fault Detection \n    assign tmr_fault = (r0 != r1) | (r1 != r2) | (r0 != r2) |\n                       (c0 != c1) | (c1 != c2) | \n                       (ov0 != ov1) | (ov1 != ov2) |\n                       (z0 != z1) | (z1 != z2) |\n                       (n0 != n1) | (n1 != n2);\n\nendmodule",
+    "metadata": {
+      "module_name": "ALU",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "triplicated_wires",
+        "voter_keyword_voter",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_in_comments"
+      ],
+      "source_file": "priyankagupta49_riscv_fault_tolerant\\alu_tmr.v",
+      "code_size": 1609
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for ALU with TMR protection.",
+    "input": "This is a Verilog module named 'ALU'.",
+    "output": "module ALU(\n    input [31:0] A, B,\n    input [2:0]  ALUControl,\n    output [31:0] Result,\n    output        Carry, OverFlow, Zero, Negative,\n    output        tmr_fault\n);\n\n    // Wires for 3 redundant ALU outputs\n    wire [31:0] r0, r1, r2;\n    wire c0, c1, c2;\n    wire ov0, ov1, ov2;\n    wire z0, z1, z2;\n    wire n0, n1, n2;\n\n    ALU_orig alu0 (.A(A), .B(B), .ALUControl(ALUControl), \n                   .Result(r0), .Carry(c0), .OverFlow(ov0), .Zero(z0), .Negative(n0));\n\n    ALU_orig alu1 (.A(A), .B(B), .ALUControl(ALUControl), \n                   .Result(r1), .Carry(c1), .OverFlow(ov1), .Zero(z1), .Negative(n1));\n\n    ALU_orig alu2 (.A(A), .B(B), .ALUControl(ALUControl), \n                   .Result(r2), .Carry(c2), .OverFlow(ov2), .Zero(z2), .Negative(n2));\n\n    //  Majority Voter \n    genvar i;\n    generate\n        for (i = 0; i < 32; i = i + 1) begin : vote_loop\n            assign Result[i] = (r0[i] & r1[i]) |\n                               (r1[i] & r2[i]) |\n                               (r0[i] & r2[i]);\n        end\n    endgenerate\n\n    //  Majority Vote \n    assign Carry    = (c0 & c1) | (c1 & c2) | (c0 & c2);\n    assign OverFlow = (ov0 & ov1) | (ov1 & ov2) | (ov0 & ov2);\n    assign Zero     = (z0 & z1) | (z1 & z2) | (z0 & z2);\n    assign Negative = (n0 & n1) | (n1 & n2) | (n0 & n2);\n\n    //  Fault Detection \n    assign tmr_fault = (r0 != r1) | (r1 != r2) | (r0 != r2) |\n                       (c0 != c1) | (c1 != c2) | \n                       (ov0 != ov1) | (ov1 != ov2) |\n                       (z0 != z1) | (z1 != z2) |\n                       (n0 != n1) | (n1 != n2);\n\nendmodule",
+    "metadata": {
+      "module_name": "ALU",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "triplicated_wires",
+        "voter_keyword_voter",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_in_comments"
+      ],
+      "source_file": "priyankagupta49_riscv_fault_tolerant\\alu_tmr.v",
+      "code_size": 1609
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for ALU with TMR protection.",
+    "input": "Design a radiation-hardened ALU using Triple Modular Redundancy (TMR) to protect against single event upsets in space applications.",
+    "output": "module ALU(\n    input [31:0] A, B,\n    input [2:0]  ALUControl,\n    output [31:0] Result,\n    output        Carry, OverFlow, Zero, Negative,\n    output        tmr_fault\n);\n\n    // Wires for 3 redundant ALU outputs\n    wire [31:0] r0, r1, r2;\n    wire c0, c1, c2;\n    wire ov0, ov1, ov2;\n    wire z0, z1, z2;\n    wire n0, n1, n2;\n\n    ALU_orig alu0 (.A(A), .B(B), .ALUControl(ALUControl), \n                   .Result(r0), .Carry(c0), .OverFlow(ov0), .Zero(z0), .Negative(n0));\n\n    ALU_orig alu1 (.A(A), .B(B), .ALUControl(ALUControl), \n                   .Result(r1), .Carry(c1), .OverFlow(ov1), .Zero(z1), .Negative(n1));\n\n    ALU_orig alu2 (.A(A), .B(B), .ALUControl(ALUControl), \n                   .Result(r2), .Carry(c2), .OverFlow(ov2), .Zero(z2), .Negative(n2));\n\n    //  Majority Voter \n    genvar i;\n    generate\n        for (i = 0; i < 32; i = i + 1) begin : vote_loop\n            assign Result[i] = (r0[i] & r1[i]) |\n                               (r1[i] & r2[i]) |\n                               (r0[i] & r2[i]);\n        end\n    endgenerate\n\n    //  Majority Vote \n    assign Carry    = (c0 & c1) | (c1 & c2) | (c0 & c2);\n    assign OverFlow = (ov0 & ov1) | (ov1 & ov2) | (ov0 & ov2);\n    assign Zero     = (z0 & z1) | (z1 & z2) | (z0 & z2);\n    assign Negative = (n0 & n1) | (n1 & n2) | (n0 & n2);\n\n    //  Fault Detection \n    assign tmr_fault = (r0 != r1) | (r1 != r2) | (r0 != r2) |\n                       (c0 != c1) | (c1 != c2) | \n                       (ov0 != ov1) | (ov1 != ov2) |\n                       (z0 != z1) | (z1 != z2) |\n                       (n0 != n1) | (n1 != n2);\n\nendmodule",
+    "metadata": {
+      "module_name": "ALU",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "triplicated_wires",
+        "voter_keyword_voter",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_in_comments"
+      ],
+      "source_file": "priyankagupta49_riscv_fault_tolerant\\alu_tmr.v",
+      "code_size": 1609
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_top with TMR protection.",
+    "input": "This is a Verilog module named 'decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_top'. The module implements Triple Modular Redundancy (TMR) for radiation hardening. A majority voter is included to mask single event upsets.",
+    "output": "module decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_top\n   (cke_o,\n    bank_o,\n    addr_o,\n    cs_o,\n    ras_o,\n    cas_o,\n    we_o,\n    dqm_o,\n    dataQ_io,\n    en_scrubbing_i,\n    en_err_test_i,\n    err_detect_o,\n    err_counter_o,\n    rst_err_counter_i,\n    scrubbing_proc_run,\n    healing_proc_run,\n    rstn_i,\n    clk_i,\n    wr_req_i,\n    rd_req_i,\n    wr_data_i,\n    rw_addr_i,\n    wr_grnt_o,\n    rd_grnt_o,\n    rd_data_o,\n    wr_op_done_o,\n    rd_op_done_o,\n    mem_ready_o,\n    ctrl_state_o);\n  output cke_o;\n  output [1:0]bank_o;\n  output [12:0]addr_o;\n  output cs_o;\n  output ras_o;\n  output cas_o;\n  output we_o;\n  output [1:0]dqm_o;\n  inout [15:0]dataQ_io;\n  input en_scrubbing_i;\n  input en_err_test_i;\n  output err_detect_o;\n  output [15:0]err_counter_o;\n  input rst_err_counter_i;\n  output scrubbing_proc_run;\n  output healing_proc_run;\n  input rstn_i;\n  input clk_i;\n  input wr_req_i;\n  input rd_req_i;\n  input [15:0]wr_data_i;\n  input [22:0]rw_addr_i;\n  output wr_grnt_o;\n  output rd_grnt_o;\n  output [15:0]rd_data_o;\n  output wr_op_done_o;\n  output rd_op_done_o;\n  output mem_ready_o;\n  output [26:0]ctrl_state_o;\n\n  wire [12:0]addr_o;\n  wire [1:0]bank_o;\n  wire cas_o;\n  wire cke_o;\n  wire clk_i;\n  wire cs_o;\n  wire [26:0]ctrl_state_o;\n  wire [15:0]dataQ_io;\n  wire [1:0]dqm_o;\n  wire en_scrubbing_i;\n  wire en_scrubbing_int;\n  wire en_voting_int;\n  wire [15:0]err_count_o;\n  wire [15:0]err_counter_o;\n  wire err_detect_o;\n  wire err_detect_o_INST_0_i_1_n_0;\n  wire err_detect_o_INST_0_i_2_n_0;\n  wire [23:0]healing_addr_o;\n  wire [15:0]healing_data_o;\n  wire healing_proc_run;\n  wire healing_wr_req_o;\n  wire mem_ready_o;\n  wire ras_o;\n  wire [15:0]rd_data_o;\n  wire [15:0]rd_data_o_1;\n  wire [15:0]rd_data_o_2;\n  wire [15:0]rd_data_o_3;\n  wire rd_done_int;\n  wire rd_grnt_int;\n  wire rd_grnt_o;\n  wire rd_op_done_o;\n  wire rd_req_i;\n  wire rst_err_counter_i;\n  wire rstn_i;\n  wire [23:0]rw_addr_feedback_o;\n  wire [22:0]rw_addr_i;\n  wire scrub_rd_req_o;\n  wire [23:0]scrubbing_addr_o;\n  wire scrubbing_proc_run;\n  wire we_o;\n  wire [15:0]wr_data_i;\n  wire wr_done_int;\n  wire wr_grnt_int;\n  wire wr_grnt_o;\n  wire wr_op_done_o;\n  wire wr_req_i;\n  wire [2:0]NLW_sdram_ctrl_tmr_healer_inst_healing_state_o_UNCONNECTED;\n  wire [2:0]NLW_sdram_ctrl_tmr_scrubber_inst_scrubbing_state_o_UNCONNECTED;\n\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0\n       (.I0(err_count_o[2]),\n        .I1(err_count_o[3]),\n        .I2(err_count_o[0]),\n        .I3(err_count_o[1]),\n        .I4(err_detect_o_INST_0_i_1_n_0),\n        .I5(err_detect_o_INST_0_i_2_n_0),\n        .O(err_detect_o));\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0_i_1\n       (.I0(err_count_o[14]),\n        .I1(err_count_o[15]),\n        .I2(err_count_o[12]),\n        .I3(err_count_o[13]),\n        .I4(err_count_o[11]),\n        .I5(err_count_o[10]),\n        .O(err_detect_o_INST_0_i_1_n_0));\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0_i_2\n       (.I0(err_count_o[8]),\n        .I1(err_count_o[9]),\n        .I2(err_count_o[6]),\n        .I3(err_count_o[7]),\n        .I4(err_count_o[5]),\n        .I5(err_count_o[4]),\n        .O(err_detect_o_INST_0_i_2_n_0));\n  decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr sdram_ctrl_inst\n       (.Q(rw_addr_feedback_o),\n        .addr_o(addr_o),\n        .bank_o(bank_o),\n        .cas_o(cas_o),\n        .cke_o(cke_o),\n        .clk_i(clk_i),\n        .cs_o(cs_o),\n        .ctrl_state_o(ctrl_state_o),\n        .\\current_err_count_reg[3] (en_voting_int),\n        .\\current_rd_data_reg[15] (rd_data_o_1),\n        .\\current_rd_data_reg[15]_0 (rd_data_o_2),\n        .\\current_rd_data_reg[15]_1 (rd_data_o_3),\n        .dataQ_io(dataQ_io),\n        .dqm_o(dqm_o),\n        .en_i(en_scrubbing_int),\n        .en_scrubbing_i(en_scrubbing_i),\n        .healing_addr_o(healing_addr_o),\n        .healing_data_o(healing_data_o),\n        .healing_o(healing_proc_run),\n        .healing_wr_req_o(healing_wr_req_o),\n        .mem_ready_o(mem_ready_o),\n        .ras_o(ras_o),\n        .rd_done_int(rd_done_int),\n        .rd_grnt_int(rd_grnt_int),\n        .rd_grnt_o(rd_grnt_o),\n        .rd_op_done_o(rd_op_done_o),\n        .rd_req_i(rd_req_i),\n        .rstn_i(rstn_i),\n        .rw_addr_i(rw_addr_i),\n        .scrub_rd_req_o(scrub_rd_req_o),\n        .scrubbing_addr_o(scrubbing_addr_o),\n        .scrubbing_o(scrubbing_proc_run),\n        .we_o(we_o),\n        .wr_data_i(wr_data_i),\n        .wr_done_i(wr_done_int),\n        .wr_grnt_int(wr_grnt_int),\n        .wr_grnt_o(wr_grnt_o),\n        .wr_op_done_o(wr_op_done_o),\n        .wr_req_i(wr_req_i));\n  (* BANK_WIDTH = \"2\" *) \n  (* COLS_WIDTH = \"9\" *) \n  (* DATA_WIDTH = \"16\" *) \n  (* DQM_WIDTH = \"2\" *) \n  (* RAM_BANKS = \"4\" *) \n  (* RAM_COLS = \"512\" *) \n  (* RAM_ROWS = \"8192\" *) \n  (* ROW_WIDTH = \"13\" *) \n  (* TMR_COLS = \"384\" *) \n  decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_healer sdram_ctrl_tmr_healer_inst\n       (.clk_i(clk_i),\n        .error_count_o(err_counter_o),\n        .feedback_addr_i(rw_addr_feedback_o),\n        .healing_addr_o(healing_addr_o),\n        .healing_data_o(healing_data_o),\n        .healing_o(healing_proc_run),\n        .healing_state_o(NLW_sdram_ctrl_tmr_healer_inst_healing_state_o_UNCONNECTED[2:0]),\n        .healing_wr_req_o(healing_wr_req_o),\n        .mem_ready_i(mem_ready_o),\n        .rst_err_counter_i(rst_err_counter_i),\n        .rstn_i(rstn_i),\n        .voted_data_i(rd_data_o),\n        .voted_error_count_i(err_count_o),\n        .wr_done_i(wr_done_int),\n        .wr_grnt_i(wr_grnt_int));\n  (* BANK_WIDTH = \"2\" *) \n  (* COLS_WIDTH = \"9\" *) \n  (* DATA_WIDTH = \"16\" *) \n  (* DQM_WIDTH = \"2\" *) \n  (* RAM_BANKS = \"4\" *) \n  (* RAM_COLS = \"512\" *) \n  (* RAM_ROWS = \"8192\" *) \n  (* ROW_WIDTH = \"13\" *) \n  (* SCRUBBER_WAIT_CYCLES = \"64\" *) \n  (* TMR_COLS = \"384\" *) \n  decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_scrubber sdram_ctrl_tmr_scrubber_inst\n       (.clk_i(clk_i),\n        .en_i(en_scrubbing_int),\n        .mem_ready_i(mem_ready_o),\n        .rd_done_i(rd_done_int),\n        .rd_grnt_i(rd_grnt_int),\n        .rstn_i(rstn_i),\n        .scrub_rd_req_o(scrub_rd_req_o),\n        .scrubbing_addr_o(scrubbing_addr_o),\n        .scrubbing_o(scrubbing_proc_run),\n        .scrubbing_state_o(NLW_sdram_ctrl_tmr_scrubber_inst_scrubbing_state_o_UNCONNECTED[2:0]));\n  (* DATA_WIDTH = \"16\" *) \n  (* GEN_ERR_INJ = \"FALSE\" *) \n  decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_tmr_voter tmr_voter_inst\n       (.clk_i(clk_i),\n        .en_err_test_i(1'b0),\n        .en_i(en_voting_int),\n        .err_count_o(err_count_o),\n        .rd_data_1_i(rd_data_o_1),\n        .rd_data_2_i(rd_data_o_2),\n        .rd_data_3_i(rd_data_o_3),\n        .voted_data_o(rd_data_o));\nendmodule",
+    "metadata": {
+      "module_name": "decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_top",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_voting",
+        "voter_keyword_vote",
+        "tmr_in_comments",
+        "tmr_module_name"
+      ],
+      "source_file": "egk696_EDAC_SDRAM_Controller\\Xilinx\\artix_sdram_demo\\artix_sdram_demo.runs\\DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_synth_1\\DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sim_netlist.v",
+      "code_size": 6722
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_top with TMR protection.",
+    "input": "This is a Verilog module named 'decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_top'.",
+    "output": "module decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_top\n   (cke_o,\n    bank_o,\n    addr_o,\n    cs_o,\n    ras_o,\n    cas_o,\n    we_o,\n    dqm_o,\n    dataQ_io,\n    en_scrubbing_i,\n    en_err_test_i,\n    err_detect_o,\n    err_counter_o,\n    rst_err_counter_i,\n    scrubbing_proc_run,\n    healing_proc_run,\n    rstn_i,\n    clk_i,\n    wr_req_i,\n    rd_req_i,\n    wr_data_i,\n    rw_addr_i,\n    wr_grnt_o,\n    rd_grnt_o,\n    rd_data_o,\n    wr_op_done_o,\n    rd_op_done_o,\n    mem_ready_o,\n    ctrl_state_o);\n  output cke_o;\n  output [1:0]bank_o;\n  output [12:0]addr_o;\n  output cs_o;\n  output ras_o;\n  output cas_o;\n  output we_o;\n  output [1:0]dqm_o;\n  inout [15:0]dataQ_io;\n  input en_scrubbing_i;\n  input en_err_test_i;\n  output err_detect_o;\n  output [15:0]err_counter_o;\n  input rst_err_counter_i;\n  output scrubbing_proc_run;\n  output healing_proc_run;\n  input rstn_i;\n  input clk_i;\n  input wr_req_i;\n  input rd_req_i;\n  input [15:0]wr_data_i;\n  input [22:0]rw_addr_i;\n  output wr_grnt_o;\n  output rd_grnt_o;\n  output [15:0]rd_data_o;\n  output wr_op_done_o;\n  output rd_op_done_o;\n  output mem_ready_o;\n  output [26:0]ctrl_state_o;\n\n  wire [12:0]addr_o;\n  wire [1:0]bank_o;\n  wire cas_o;\n  wire cke_o;\n  wire clk_i;\n  wire cs_o;\n  wire [26:0]ctrl_state_o;\n  wire [15:0]dataQ_io;\n  wire [1:0]dqm_o;\n  wire en_scrubbing_i;\n  wire en_scrubbing_int;\n  wire en_voting_int;\n  wire [15:0]err_count_o;\n  wire [15:0]err_counter_o;\n  wire err_detect_o;\n  wire err_detect_o_INST_0_i_1_n_0;\n  wire err_detect_o_INST_0_i_2_n_0;\n  wire [23:0]healing_addr_o;\n  wire [15:0]healing_data_o;\n  wire healing_proc_run;\n  wire healing_wr_req_o;\n  wire mem_ready_o;\n  wire ras_o;\n  wire [15:0]rd_data_o;\n  wire [15:0]rd_data_o_1;\n  wire [15:0]rd_data_o_2;\n  wire [15:0]rd_data_o_3;\n  wire rd_done_int;\n  wire rd_grnt_int;\n  wire rd_grnt_o;\n  wire rd_op_done_o;\n  wire rd_req_i;\n  wire rst_err_counter_i;\n  wire rstn_i;\n  wire [23:0]rw_addr_feedback_o;\n  wire [22:0]rw_addr_i;\n  wire scrub_rd_req_o;\n  wire [23:0]scrubbing_addr_o;\n  wire scrubbing_proc_run;\n  wire we_o;\n  wire [15:0]wr_data_i;\n  wire wr_done_int;\n  wire wr_grnt_int;\n  wire wr_grnt_o;\n  wire wr_op_done_o;\n  wire wr_req_i;\n  wire [2:0]NLW_sdram_ctrl_tmr_healer_inst_healing_state_o_UNCONNECTED;\n  wire [2:0]NLW_sdram_ctrl_tmr_scrubber_inst_scrubbing_state_o_UNCONNECTED;\n\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0\n       (.I0(err_count_o[2]),\n        .I1(err_count_o[3]),\n        .I2(err_count_o[0]),\n        .I3(err_count_o[1]),\n        .I4(err_detect_o_INST_0_i_1_n_0),\n        .I5(err_detect_o_INST_0_i_2_n_0),\n        .O(err_detect_o));\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0_i_1\n       (.I0(err_count_o[14]),\n        .I1(err_count_o[15]),\n        .I2(err_count_o[12]),\n        .I3(err_count_o[13]),\n        .I4(err_count_o[11]),\n        .I5(err_count_o[10]),\n        .O(err_detect_o_INST_0_i_1_n_0));\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0_i_2\n       (.I0(err_count_o[8]),\n        .I1(err_count_o[9]),\n        .I2(err_count_o[6]),\n        .I3(err_count_o[7]),\n        .I4(err_count_o[5]),\n        .I5(err_count_o[4]),\n        .O(err_detect_o_INST_0_i_2_n_0));\n  decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr sdram_ctrl_inst\n       (.Q(rw_addr_feedback_o),\n        .addr_o(addr_o),\n        .bank_o(bank_o),\n        .cas_o(cas_o),\n        .cke_o(cke_o),\n        .clk_i(clk_i),\n        .cs_o(cs_o),\n        .ctrl_state_o(ctrl_state_o),\n        .\\current_err_count_reg[3] (en_voting_int),\n        .\\current_rd_data_reg[15] (rd_data_o_1),\n        .\\current_rd_data_reg[15]_0 (rd_data_o_2),\n        .\\current_rd_data_reg[15]_1 (rd_data_o_3),\n        .dataQ_io(dataQ_io),\n        .dqm_o(dqm_o),\n        .en_i(en_scrubbing_int),\n        .en_scrubbing_i(en_scrubbing_i),\n        .healing_addr_o(healing_addr_o),\n        .healing_data_o(healing_data_o),\n        .healing_o(healing_proc_run),\n        .healing_wr_req_o(healing_wr_req_o),\n        .mem_ready_o(mem_ready_o),\n        .ras_o(ras_o),\n        .rd_done_int(rd_done_int),\n        .rd_grnt_int(rd_grnt_int),\n        .rd_grnt_o(rd_grnt_o),\n        .rd_op_done_o(rd_op_done_o),\n        .rd_req_i(rd_req_i),\n        .rstn_i(rstn_i),\n        .rw_addr_i(rw_addr_i),\n        .scrub_rd_req_o(scrub_rd_req_o),\n        .scrubbing_addr_o(scrubbing_addr_o),\n        .scrubbing_o(scrubbing_proc_run),\n        .we_o(we_o),\n        .wr_data_i(wr_data_i),\n        .wr_done_i(wr_done_int),\n        .wr_grnt_int(wr_grnt_int),\n        .wr_grnt_o(wr_grnt_o),\n        .wr_op_done_o(wr_op_done_o),\n        .wr_req_i(wr_req_i));\n  (* BANK_WIDTH = \"2\" *) \n  (* COLS_WIDTH = \"9\" *) \n  (* DATA_WIDTH = \"16\" *) \n  (* DQM_WIDTH = \"2\" *) \n  (* RAM_BANKS = \"4\" *) \n  (* RAM_COLS = \"512\" *) \n  (* RAM_ROWS = \"8192\" *) \n  (* ROW_WIDTH = \"13\" *) \n  (* TMR_COLS = \"384\" *) \n  decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_healer sdram_ctrl_tmr_healer_inst\n       (.clk_i(clk_i),\n        .error_count_o(err_counter_o),\n        .feedback_addr_i(rw_addr_feedback_o),\n        .healing_addr_o(healing_addr_o),\n        .healing_data_o(healing_data_o),\n        .healing_o(healing_proc_run),\n        .healing_state_o(NLW_sdram_ctrl_tmr_healer_inst_healing_state_o_UNCONNECTED[2:0]),\n        .healing_wr_req_o(healing_wr_req_o),\n        .mem_ready_i(mem_ready_o),\n        .rst_err_counter_i(rst_err_counter_i),\n        .rstn_i(rstn_i),\n        .voted_data_i(rd_data_o),\n        .voted_error_count_i(err_count_o),\n        .wr_done_i(wr_done_int),\n        .wr_grnt_i(wr_grnt_int));\n  (* BANK_WIDTH = \"2\" *) \n  (* COLS_WIDTH = \"9\" *) \n  (* DATA_WIDTH = \"16\" *) \n  (* DQM_WIDTH = \"2\" *) \n  (* RAM_BANKS = \"4\" *) \n  (* RAM_COLS = \"512\" *) \n  (* RAM_ROWS = \"8192\" *) \n  (* ROW_WIDTH = \"13\" *) \n  (* SCRUBBER_WAIT_CYCLES = \"64\" *) \n  (* TMR_COLS = \"384\" *) \n  decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_scrubber sdram_ctrl_tmr_scrubber_inst\n       (.clk_i(clk_i),\n        .en_i(en_scrubbing_int),\n        .mem_ready_i(mem_ready_o),\n        .rd_done_i(rd_done_int),\n        .rd_grnt_i(rd_grnt_int),\n        .rstn_i(rstn_i),\n        .scrub_rd_req_o(scrub_rd_req_o),\n        .scrubbing_addr_o(scrubbing_addr_o),\n        .scrubbing_o(scrubbing_proc_run),\n        .scrubbing_state_o(NLW_sdram_ctrl_tmr_scrubber_inst_scrubbing_state_o_UNCONNECTED[2:0]));\n  (* DATA_WIDTH = \"16\" *) \n  (* GEN_ERR_INJ = \"FALSE\" *) \n  decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_tmr_voter tmr_voter_inst\n       (.clk_i(clk_i),\n        .en_err_test_i(1'b0),\n        .en_i(en_voting_int),\n        .err_count_o(err_count_o),\n        .rd_data_1_i(rd_data_o_1),\n        .rd_data_2_i(rd_data_o_2),\n        .rd_data_3_i(rd_data_o_3),\n        .voted_data_o(rd_data_o));\nendmodule",
+    "metadata": {
+      "module_name": "decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_top",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_voting",
+        "voter_keyword_vote",
+        "tmr_in_comments",
+        "tmr_module_name"
+      ],
+      "source_file": "egk696_EDAC_SDRAM_Controller\\Xilinx\\artix_sdram_demo\\artix_sdram_demo.runs\\DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_synth_1\\DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sim_netlist.v",
+      "code_size": 6722
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_top with TMR protection.",
+    "input": "Design a radiation-hardened decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_top using Triple Modular Redundancy (TMR) to protect against single event upsets in space applications.",
+    "output": "module decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_top\n   (cke_o,\n    bank_o,\n    addr_o,\n    cs_o,\n    ras_o,\n    cas_o,\n    we_o,\n    dqm_o,\n    dataQ_io,\n    en_scrubbing_i,\n    en_err_test_i,\n    err_detect_o,\n    err_counter_o,\n    rst_err_counter_i,\n    scrubbing_proc_run,\n    healing_proc_run,\n    rstn_i,\n    clk_i,\n    wr_req_i,\n    rd_req_i,\n    wr_data_i,\n    rw_addr_i,\n    wr_grnt_o,\n    rd_grnt_o,\n    rd_data_o,\n    wr_op_done_o,\n    rd_op_done_o,\n    mem_ready_o,\n    ctrl_state_o);\n  output cke_o;\n  output [1:0]bank_o;\n  output [12:0]addr_o;\n  output cs_o;\n  output ras_o;\n  output cas_o;\n  output we_o;\n  output [1:0]dqm_o;\n  inout [15:0]dataQ_io;\n  input en_scrubbing_i;\n  input en_err_test_i;\n  output err_detect_o;\n  output [15:0]err_counter_o;\n  input rst_err_counter_i;\n  output scrubbing_proc_run;\n  output healing_proc_run;\n  input rstn_i;\n  input clk_i;\n  input wr_req_i;\n  input rd_req_i;\n  input [15:0]wr_data_i;\n  input [22:0]rw_addr_i;\n  output wr_grnt_o;\n  output rd_grnt_o;\n  output [15:0]rd_data_o;\n  output wr_op_done_o;\n  output rd_op_done_o;\n  output mem_ready_o;\n  output [26:0]ctrl_state_o;\n\n  wire [12:0]addr_o;\n  wire [1:0]bank_o;\n  wire cas_o;\n  wire cke_o;\n  wire clk_i;\n  wire cs_o;\n  wire [26:0]ctrl_state_o;\n  wire [15:0]dataQ_io;\n  wire [1:0]dqm_o;\n  wire en_scrubbing_i;\n  wire en_scrubbing_int;\n  wire en_voting_int;\n  wire [15:0]err_count_o;\n  wire [15:0]err_counter_o;\n  wire err_detect_o;\n  wire err_detect_o_INST_0_i_1_n_0;\n  wire err_detect_o_INST_0_i_2_n_0;\n  wire [23:0]healing_addr_o;\n  wire [15:0]healing_data_o;\n  wire healing_proc_run;\n  wire healing_wr_req_o;\n  wire mem_ready_o;\n  wire ras_o;\n  wire [15:0]rd_data_o;\n  wire [15:0]rd_data_o_1;\n  wire [15:0]rd_data_o_2;\n  wire [15:0]rd_data_o_3;\n  wire rd_done_int;\n  wire rd_grnt_int;\n  wire rd_grnt_o;\n  wire rd_op_done_o;\n  wire rd_req_i;\n  wire rst_err_counter_i;\n  wire rstn_i;\n  wire [23:0]rw_addr_feedback_o;\n  wire [22:0]rw_addr_i;\n  wire scrub_rd_req_o;\n  wire [23:0]scrubbing_addr_o;\n  wire scrubbing_proc_run;\n  wire we_o;\n  wire [15:0]wr_data_i;\n  wire wr_done_int;\n  wire wr_grnt_int;\n  wire wr_grnt_o;\n  wire wr_op_done_o;\n  wire wr_req_i;\n  wire [2:0]NLW_sdram_ctrl_tmr_healer_inst_healing_state_o_UNCONNECTED;\n  wire [2:0]NLW_sdram_ctrl_tmr_scrubber_inst_scrubbing_state_o_UNCONNECTED;\n\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0\n       (.I0(err_count_o[2]),\n        .I1(err_count_o[3]),\n        .I2(err_count_o[0]),\n        .I3(err_count_o[1]),\n        .I4(err_detect_o_INST_0_i_1_n_0),\n        .I5(err_detect_o_INST_0_i_2_n_0),\n        .O(err_detect_o));\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0_i_1\n       (.I0(err_count_o[14]),\n        .I1(err_count_o[15]),\n        .I2(err_count_o[12]),\n        .I3(err_count_o[13]),\n        .I4(err_count_o[11]),\n        .I5(err_count_o[10]),\n        .O(err_detect_o_INST_0_i_1_n_0));\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0_i_2\n       (.I0(err_count_o[8]),\n        .I1(err_count_o[9]),\n        .I2(err_count_o[6]),\n        .I3(err_count_o[7]),\n        .I4(err_count_o[5]),\n        .I5(err_count_o[4]),\n        .O(err_detect_o_INST_0_i_2_n_0));\n  decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr sdram_ctrl_inst\n       (.Q(rw_addr_feedback_o),\n        .addr_o(addr_o),\n        .bank_o(bank_o),\n        .cas_o(cas_o),\n        .cke_o(cke_o),\n        .clk_i(clk_i),\n        .cs_o(cs_o),\n        .ctrl_state_o(ctrl_state_o),\n        .\\current_err_count_reg[3] (en_voting_int),\n        .\\current_rd_data_reg[15] (rd_data_o_1),\n        .\\current_rd_data_reg[15]_0 (rd_data_o_2),\n        .\\current_rd_data_reg[15]_1 (rd_data_o_3),\n        .dataQ_io(dataQ_io),\n        .dqm_o(dqm_o),\n        .en_i(en_scrubbing_int),\n        .en_scrubbing_i(en_scrubbing_i),\n        .healing_addr_o(healing_addr_o),\n        .healing_data_o(healing_data_o),\n        .healing_o(healing_proc_run),\n        .healing_wr_req_o(healing_wr_req_o),\n        .mem_ready_o(mem_ready_o),\n        .ras_o(ras_o),\n        .rd_done_int(rd_done_int),\n        .rd_grnt_int(rd_grnt_int),\n        .rd_grnt_o(rd_grnt_o),\n        .rd_op_done_o(rd_op_done_o),\n        .rd_req_i(rd_req_i),\n        .rstn_i(rstn_i),\n        .rw_addr_i(rw_addr_i),\n        .scrub_rd_req_o(scrub_rd_req_o),\n        .scrubbing_addr_o(scrubbing_addr_o),\n        .scrubbing_o(scrubbing_proc_run),\n        .we_o(we_o),\n        .wr_data_i(wr_data_i),\n        .wr_done_i(wr_done_int),\n        .wr_grnt_int(wr_grnt_int),\n        .wr_grnt_o(wr_grnt_o),\n        .wr_op_done_o(wr_op_done_o),\n        .wr_req_i(wr_req_i));\n  (* BANK_WIDTH = \"2\" *) \n  (* COLS_WIDTH = \"9\" *) \n  (* DATA_WIDTH = \"16\" *) \n  (* DQM_WIDTH = \"2\" *) \n  (* RAM_BANKS = \"4\" *) \n  (* RAM_COLS = \"512\" *) \n  (* RAM_ROWS = \"8192\" *) \n  (* ROW_WIDTH = \"13\" *) \n  (* TMR_COLS = \"384\" *) \n  decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_healer sdram_ctrl_tmr_healer_inst\n       (.clk_i(clk_i),\n        .error_count_o(err_counter_o),\n        .feedback_addr_i(rw_addr_feedback_o),\n        .healing_addr_o(healing_addr_o),\n        .healing_data_o(healing_data_o),\n        .healing_o(healing_proc_run),\n        .healing_state_o(NLW_sdram_ctrl_tmr_healer_inst_healing_state_o_UNCONNECTED[2:0]),\n        .healing_wr_req_o(healing_wr_req_o),\n        .mem_ready_i(mem_ready_o),\n        .rst_err_counter_i(rst_err_counter_i),\n        .rstn_i(rstn_i),\n        .voted_data_i(rd_data_o),\n        .voted_error_count_i(err_count_o),\n        .wr_done_i(wr_done_int),\n        .wr_grnt_i(wr_grnt_int));\n  (* BANK_WIDTH = \"2\" *) \n  (* COLS_WIDTH = \"9\" *) \n  (* DATA_WIDTH = \"16\" *) \n  (* DQM_WIDTH = \"2\" *) \n  (* RAM_BANKS = \"4\" *) \n  (* RAM_COLS = \"512\" *) \n  (* RAM_ROWS = \"8192\" *) \n  (* ROW_WIDTH = \"13\" *) \n  (* SCRUBBER_WAIT_CYCLES = \"64\" *) \n  (* TMR_COLS = \"384\" *) \n  decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_scrubber sdram_ctrl_tmr_scrubber_inst\n       (.clk_i(clk_i),\n        .en_i(en_scrubbing_int),\n        .mem_ready_i(mem_ready_o),\n        .rd_done_i(rd_done_int),\n        .rd_grnt_i(rd_grnt_int),\n        .rstn_i(rstn_i),\n        .scrub_rd_req_o(scrub_rd_req_o),\n        .scrubbing_addr_o(scrubbing_addr_o),\n        .scrubbing_o(scrubbing_proc_run),\n        .scrubbing_state_o(NLW_sdram_ctrl_tmr_scrubber_inst_scrubbing_state_o_UNCONNECTED[2:0]));\n  (* DATA_WIDTH = \"16\" *) \n  (* GEN_ERR_INJ = \"FALSE\" *) \n  decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_tmr_voter tmr_voter_inst\n       (.clk_i(clk_i),\n        .en_err_test_i(1'b0),\n        .en_i(en_voting_int),\n        .err_count_o(err_count_o),\n        .rd_data_1_i(rd_data_o_1),\n        .rd_data_2_i(rd_data_o_2),\n        .rd_data_3_i(rd_data_o_3),\n        .voted_data_o(rd_data_o));\nendmodule",
+    "metadata": {
+      "module_name": "decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_sdram_ctrl_tmr_top",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_voting",
+        "voter_keyword_vote",
+        "tmr_in_comments",
+        "tmr_module_name"
+      ],
+      "source_file": "egk696_EDAC_SDRAM_Controller\\Xilinx\\artix_sdram_demo\\artix_sdram_demo.runs\\DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_synth_1\\DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sim_netlist.v",
+      "code_size": 6722
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for one_bit_adder with TMR protection.",
+    "input": "This is a Verilog module named 'one_bit_adder'. The module implements Triple Modular Redundancy (TMR) for radiation hardening. It uses triplicated wires for fault tolerance. Critical computations are performed in triplicate with voting logic. A majority voter is included to mask single event upsets. The design follows ABC1/ABC2/ABC3 triplication pattern. It has 7 input signals. It has 5 output signals. This module performs addition operation.",
+    "output": "module one_bit_adder(a0,b0,c0,parInput,sfinal,cfinal,parOutput);\n\n//parity predictor operates such that whenever there is a carry, we flip the input parity.\n//this is because a carry occurs when either 2 1's (110) (011) (101) or 3 1's occur (111).\n//In all of these cases, the parity should flip because the the XOR of two ones cancel each other out.\n\n\n//three inputs which are 1 bit each. (TMR voting based on group ABC1, ABC2, ABC3)\ninput a0;\ninput b0;\ninput c0;\n\n\n//parity based on previous adder computation results (starts off as the PAR input bit for the first stage)\ninput parInput;\n\n//sum and carry respectively based on TMR voting\noutput sfinal;\noutput cfinal;\n\n//parity prediction based on number of carry\noutput parOutput;\n\n\n//individual modules (of TMR) results\nwire sfinal0, sfinal1, sfinal2;\nwire cfinal0, cfinal1, cfinal2;\n\n//other two module results\nwire a1,b1,c1;\nwire a2,b2,c2;\n\n\n//split the input between three module wires\nassign a1 = a0;\nassign a2 = a0;\nassign b1 = b0;\nassign b2 = b0;\nassign c1 = c0;\nassign c2 = c0;\n\n\n//individual module computations\nassign sfinal0 = a0^b0^c0;\nassign cfinal0 = (a0&b0) | (b0&c0) | (c0&a0);\n\nassign sfinal1 = a1^b1^c1;\nassign cfinal1 = (a1&b1) | (b1&c1) | (c1&a1);\n\nassign sfinal2 = a2^b2^c2;\nassign cfinal2 = (a2&b2) | (b2&c2) | (c2&a2);\n\n//Voting circuit for the output sum and carry bit + parity prediction\n/////////////////////////////////////////\nassign sfinal = (sfinal0&sfinal1) | (sfinal0&sfinal2) | (sfinal1&sfinal2);\nassign cfinal = (cfinal0&cfinal1) | (cfinal0&cfinal2) | (cfinal1&cfinal2);\nassign parOutput = (cfinal) ? ~(parInput) : parInput\n\nendmodule",
+    "metadata": {
+      "module_name": "one_bit_adder",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "triplicated_wires",
+        "triplicated_computations",
+        "voter_keyword_voting",
+        "tmr_in_comments",
+        "abc_123_pattern",
+        "parity_predictor"
+      ],
+      "source_file": "ab39826_DependableComputing\\onebitadderUpdate.v",
+      "code_size": 1621
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for one_bit_adder with TMR protection.",
+    "input": "This is a Verilog module named 'one_bit_adder'.",
+    "output": "module one_bit_adder(a0,b0,c0,parInput,sfinal,cfinal,parOutput);\n\n//parity predictor operates such that whenever there is a carry, we flip the input parity.\n//this is because a carry occurs when either 2 1's (110) (011) (101) or 3 1's occur (111).\n//In all of these cases, the parity should flip because the the XOR of two ones cancel each other out.\n\n\n//three inputs which are 1 bit each. (TMR voting based on group ABC1, ABC2, ABC3)\ninput a0;\ninput b0;\ninput c0;\n\n\n//parity based on previous adder computation results (starts off as the PAR input bit for the first stage)\ninput parInput;\n\n//sum and carry respectively based on TMR voting\noutput sfinal;\noutput cfinal;\n\n//parity prediction based on number of carry\noutput parOutput;\n\n\n//individual modules (of TMR) results\nwire sfinal0, sfinal1, sfinal2;\nwire cfinal0, cfinal1, cfinal2;\n\n//other two module results\nwire a1,b1,c1;\nwire a2,b2,c2;\n\n\n//split the input between three module wires\nassign a1 = a0;\nassign a2 = a0;\nassign b1 = b0;\nassign b2 = b0;\nassign c1 = c0;\nassign c2 = c0;\n\n\n//individual module computations\nassign sfinal0 = a0^b0^c0;\nassign cfinal0 = (a0&b0) | (b0&c0) | (c0&a0);\n\nassign sfinal1 = a1^b1^c1;\nassign cfinal1 = (a1&b1) | (b1&c1) | (c1&a1);\n\nassign sfinal2 = a2^b2^c2;\nassign cfinal2 = (a2&b2) | (b2&c2) | (c2&a2);\n\n//Voting circuit for the output sum and carry bit + parity prediction\n/////////////////////////////////////////\nassign sfinal = (sfinal0&sfinal1) | (sfinal0&sfinal2) | (sfinal1&sfinal2);\nassign cfinal = (cfinal0&cfinal1) | (cfinal0&cfinal2) | (cfinal1&cfinal2);\nassign parOutput = (cfinal) ? ~(parInput) : parInput\n\nendmodule",
+    "metadata": {
+      "module_name": "one_bit_adder",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "triplicated_wires",
+        "triplicated_computations",
+        "voter_keyword_voting",
+        "tmr_in_comments",
+        "abc_123_pattern",
+        "parity_predictor"
+      ],
+      "source_file": "ab39826_DependableComputing\\onebitadderUpdate.v",
+      "code_size": 1621
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for one_bit_adder with TMR protection.",
+    "input": "Design a radiation-hardened one_bit_adder using Triple Modular Redundancy (TMR) to protect against single event upsets in space applications.",
+    "output": "module one_bit_adder(a0,b0,c0,parInput,sfinal,cfinal,parOutput);\n\n//parity predictor operates such that whenever there is a carry, we flip the input parity.\n//this is because a carry occurs when either 2 1's (110) (011) (101) or 3 1's occur (111).\n//In all of these cases, the parity should flip because the the XOR of two ones cancel each other out.\n\n\n//three inputs which are 1 bit each. (TMR voting based on group ABC1, ABC2, ABC3)\ninput a0;\ninput b0;\ninput c0;\n\n\n//parity based on previous adder computation results (starts off as the PAR input bit for the first stage)\ninput parInput;\n\n//sum and carry respectively based on TMR voting\noutput sfinal;\noutput cfinal;\n\n//parity prediction based on number of carry\noutput parOutput;\n\n\n//individual modules (of TMR) results\nwire sfinal0, sfinal1, sfinal2;\nwire cfinal0, cfinal1, cfinal2;\n\n//other two module results\nwire a1,b1,c1;\nwire a2,b2,c2;\n\n\n//split the input between three module wires\nassign a1 = a0;\nassign a2 = a0;\nassign b1 = b0;\nassign b2 = b0;\nassign c1 = c0;\nassign c2 = c0;\n\n\n//individual module computations\nassign sfinal0 = a0^b0^c0;\nassign cfinal0 = (a0&b0) | (b0&c0) | (c0&a0);\n\nassign sfinal1 = a1^b1^c1;\nassign cfinal1 = (a1&b1) | (b1&c1) | (c1&a1);\n\nassign sfinal2 = a2^b2^c2;\nassign cfinal2 = (a2&b2) | (b2&c2) | (c2&a2);\n\n//Voting circuit for the output sum and carry bit + parity prediction\n/////////////////////////////////////////\nassign sfinal = (sfinal0&sfinal1) | (sfinal0&sfinal2) | (sfinal1&sfinal2);\nassign cfinal = (cfinal0&cfinal1) | (cfinal0&cfinal2) | (cfinal1&cfinal2);\nassign parOutput = (cfinal) ? ~(parInput) : parInput\n\nendmodule",
+    "metadata": {
+      "module_name": "one_bit_adder",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "triplicated_wires",
+        "triplicated_computations",
+        "voter_keyword_voting",
+        "tmr_in_comments",
+        "abc_123_pattern",
+        "parity_predictor"
+      ],
+      "source_file": "ab39826_DependableComputing\\onebitadderUpdate.v",
+      "code_size": 1621
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for one_bit_adder with TMR protection.",
+    "input": "Implement a fault-tolerant adder with TMR protection. The module should use triplicated computation units and majority voting to ensure reliability in radiation environments.",
+    "output": "module one_bit_adder(a0,b0,c0,parInput,sfinal,cfinal,parOutput);\n\n//parity predictor operates such that whenever there is a carry, we flip the input parity.\n//this is because a carry occurs when either 2 1's (110) (011) (101) or 3 1's occur (111).\n//In all of these cases, the parity should flip because the the XOR of two ones cancel each other out.\n\n\n//three inputs which are 1 bit each. (TMR voting based on group ABC1, ABC2, ABC3)\ninput a0;\ninput b0;\ninput c0;\n\n\n//parity based on previous adder computation results (starts off as the PAR input bit for the first stage)\ninput parInput;\n\n//sum and carry respectively based on TMR voting\noutput sfinal;\noutput cfinal;\n\n//parity prediction based on number of carry\noutput parOutput;\n\n\n//individual modules (of TMR) results\nwire sfinal0, sfinal1, sfinal2;\nwire cfinal0, cfinal1, cfinal2;\n\n//other two module results\nwire a1,b1,c1;\nwire a2,b2,c2;\n\n\n//split the input between three module wires\nassign a1 = a0;\nassign a2 = a0;\nassign b1 = b0;\nassign b2 = b0;\nassign c1 = c0;\nassign c2 = c0;\n\n\n//individual module computations\nassign sfinal0 = a0^b0^c0;\nassign cfinal0 = (a0&b0) | (b0&c0) | (c0&a0);\n\nassign sfinal1 = a1^b1^c1;\nassign cfinal1 = (a1&b1) | (b1&c1) | (c1&a1);\n\nassign sfinal2 = a2^b2^c2;\nassign cfinal2 = (a2&b2) | (b2&c2) | (c2&a2);\n\n//Voting circuit for the output sum and carry bit + parity prediction\n/////////////////////////////////////////\nassign sfinal = (sfinal0&sfinal1) | (sfinal0&sfinal2) | (sfinal1&sfinal2);\nassign cfinal = (cfinal0&cfinal1) | (cfinal0&cfinal2) | (cfinal1&cfinal2);\nassign parOutput = (cfinal) ? ~(parInput) : parInput\n\nendmodule",
+    "metadata": {
+      "module_name": "one_bit_adder",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "triplicated_wires",
+        "triplicated_computations",
+        "voter_keyword_voting",
+        "tmr_in_comments",
+        "abc_123_pattern",
+        "parity_predictor"
+      ],
+      "source_file": "ab39826_DependableComputing\\onebitadderUpdate.v",
+      "code_size": 1621
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for majority_voter with TMR protection.",
+    "input": "This is a Verilog module named 'majority_voter'. The module implements Triple Modular Redundancy (TMR) for radiation hardening. A majority voter is included to mask single event upsets. It has 3 input signals. It has 1 output signals. This module implements majority voting logic.",
+    "output": "module majority_voter (\n\n    input wire x1,\n    input wire x2,\n    input wire x3,\n    output wire y\n);\n\n    assign y = (x1 & x2) | (x2 & x3) | (x1 & x3); //And OR logic sums of product\n     \n    \nendmodule",
+    "metadata": {
+      "module_name": "majority_voter",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "ArnavVinod_TMR_Half-adder\\TMR_add.v",
+      "code_size": 205
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for majority_voter with TMR protection.",
+    "input": "This is a Verilog module named 'majority_voter'.",
+    "output": "module majority_voter (\n\n    input wire x1,\n    input wire x2,\n    input wire x3,\n    output wire y\n);\n\n    assign y = (x1 & x2) | (x2 & x3) | (x1 & x3); //And OR logic sums of product\n     \n    \nendmodule",
+    "metadata": {
+      "module_name": "majority_voter",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "ArnavVinod_TMR_Half-adder\\TMR_add.v",
+      "code_size": 205
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for majority_voter with TMR protection.",
+    "input": "Design a radiation-hardened majority_voter using Triple Modular Redundancy (TMR) to protect against single event upsets in space applications.",
+    "output": "module majority_voter (\n\n    input wire x1,\n    input wire x2,\n    input wire x3,\n    output wire y\n);\n\n    assign y = (x1 & x2) | (x2 & x3) | (x1 & x3); //And OR logic sums of product\n     \n    \nendmodule",
+    "metadata": {
+      "module_name": "majority_voter",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "ArnavVinod_TMR_Half-adder\\TMR_add.v",
+      "code_size": 205
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for majority_voter with TMR protection.",
+    "input": "Create a majority voter circuit that takes three inputs and produces the majority vote output. This is a key component in TMR-based fault-tolerant systems.",
+    "output": "module majority_voter (\n\n    input wire x1,\n    input wire x2,\n    input wire x3,\n    output wire y\n);\n\n    assign y = (x1 & x2) | (x2 & x3) | (x1 & x3); //And OR logic sums of product\n     \n    \nendmodule",
+    "metadata": {
+      "module_name": "majority_voter",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "ArnavVinod_TMR_Half-adder\\TMR_add.v",
+      "code_size": 205
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for majority_voter with TMR protection.",
+    "input": "This is a Verilog module named 'majority_voter'. The module implements Triple Modular Redundancy (TMR) for radiation hardening. A majority voter is included to mask single event upsets. It has 3 input signals. It has 1 output signals. This module implements majority voting logic.",
+    "output": "module majority_voter (\n\n    input wire x1,\n    input wire x2,\n    input wire x3,\n    output wire y\n);\n\n    assign y = (x1 & x2) | (x2 & x3) | (x1 & x3); //And OR logic sums of product\n     \nendmodule",
+    "metadata": {
+      "module_name": "majority_voter",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "ArnavVinod_TMR_Half-adder\\tmr_half_adder_seu.v",
+      "code_size": 200
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for majority_voter with TMR protection.",
+    "input": "This is a Verilog module named 'majority_voter'.",
+    "output": "module majority_voter (\n\n    input wire x1,\n    input wire x2,\n    input wire x3,\n    output wire y\n);\n\n    assign y = (x1 & x2) | (x2 & x3) | (x1 & x3); //And OR logic sums of product\n     \nendmodule",
+    "metadata": {
+      "module_name": "majority_voter",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "ArnavVinod_TMR_Half-adder\\tmr_half_adder_seu.v",
+      "code_size": 200
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for majority_voter with TMR protection.",
+    "input": "Design a radiation-hardened majority_voter using Triple Modular Redundancy (TMR) to protect against single event upsets in space applications.",
+    "output": "module majority_voter (\n\n    input wire x1,\n    input wire x2,\n    input wire x3,\n    output wire y\n);\n\n    assign y = (x1 & x2) | (x2 & x3) | (x1 & x3); //And OR logic sums of product\n     \nendmodule",
+    "metadata": {
+      "module_name": "majority_voter",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "ArnavVinod_TMR_Half-adder\\tmr_half_adder_seu.v",
+      "code_size": 200
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for majority_voter with TMR protection.",
+    "input": "Create a majority voter circuit that takes three inputs and produces the majority vote output. This is a key component in TMR-based fault-tolerant systems.",
+    "output": "module majority_voter (\n\n    input wire x1,\n    input wire x2,\n    input wire x3,\n    output wire y\n);\n\n    assign y = (x1 & x2) | (x2 & x3) | (x1 & x3); //And OR logic sums of product\n     \nendmodule",
+    "metadata": {
+      "module_name": "majority_voter",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "ArnavVinod_TMR_Half-adder\\tmr_half_adder_seu.v",
+      "code_size": 200
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for majority_voter with TMR protection.",
+    "input": "This is a Verilog module named 'majority_voter'. The module implements Triple Modular Redundancy (TMR) for radiation hardening. A majority voter is included to mask single event upsets. This module implements majority voting logic.",
+    "output": "module majority_voter(\n    input  wire       clk,\n    input  wire       rst,        // async, active-high\n    input  wire       state,      // 0 = pass copy1, 1 = majority vote mode\n    input  wire [3:0] speed1,\n    input  wire [3:0] dir1,\n    input  wire [3:0] speed2,\n    input  wire [3:0] dir2,\n    input  wire [3:0] speed3,\n    input  wire [3:0] dir3,\n    output reg  [3:0] speed_out,\n    output reg  [3:0] dir_out,\n    // Fault code (2-bit):\n    // 00 = no fault\n    // 01 = fault detected (at least one copy disagrees)\n    // 10 = multiple faults (two or more copies disagree)\n    // 11 = catastrophic (all three disagree - shouldn't happen in proper majority voting)\n    output reg  [1:0] fault_code\n);\n    //==========================================================================\n    // Majority Vote (bitwise)\n    //==========================================================================\n    wire [3:0] speed_vote = (speed1 & speed2) |\n                            (speed2 & speed3) |\n                            (speed1 & speed3);\n    wire [3:0] dir_vote   = (dir1 & dir2) |\n                            (dir2 & dir3) |\n                            (dir1 & dir3);\n    \n    //==========================================================================\n    // Fault Detection (copy differs from voted result)\n    //==========================================================================\n    wire fault1 = (speed1 != speed_vote) || (dir1 != dir_vote);\n    wire fault2 = (speed2 != speed_vote) || (dir2 != dir_vote);\n    wire fault3 = (speed3 != speed_vote) || (dir3 != dir_vote);\n    \n    // Count total faults\n    wire [1:0] fault_count = {1'b0, fault1} + {1'b0, fault2} + {1'b0, fault3};\n    \n    //==========================================================================\n    // Pass-through / Vote MUX\n    //==========================================================================\n    wire [3:0] speed_mux = (state == 1'b0) ? speed1 : speed_vote;\n    wire [3:0] dir_mux   = (state == 1'b0) ? dir1   : dir_vote;\n    \n    //==========================================================================\n    // Registered Output\n    //==========================================================================\n    always @(posedge clk or posedge rst) begin\n        if (rst) begin\n            speed_out  <= 4'd0;\n            dir_out    <= 4'd0;\n            fault_code <= 2'b00;\n        end else begin\n            speed_out <= speed_mux;\n            dir_out   <= dir_mux;\n            \n            // Encode fault based on total count (only in voting mode)\n            if (state == 1'b1) begin  // Only check faults in voting mode\n                case (fault_count)\n                    2'd0:    fault_code <= 2'b00;  // No faults - all agree\n                    2'd1:    fault_code <= 2'b01;  // Single fault - one copy disagrees\n                    2'd2:    fault_code <= 2'b10;  // Two faults - two copies disagree\n                    2'd3:    fault_code <= 2'b11;  // All three disagree (catastrophic)\n                    default: fault_code <= 2'b00;\n                endcase\n            end else begin\n                fault_code <= 2'b00;  // No fault checking in pass-through mode\n            end\n        end\n    end\nendmodule",
+    "metadata": {
+      "module_name": "majority_voter",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_voting",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "ShreyasKombinadka_Dynamic-TMR-old\\src\\majority_voter.v",
+      "code_size": 3240
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for majority_voter with TMR protection.",
+    "input": "This is a Verilog module named 'majority_voter'.",
+    "output": "module majority_voter(\n    input  wire       clk,\n    input  wire       rst,        // async, active-high\n    input  wire       state,      // 0 = pass copy1, 1 = majority vote mode\n    input  wire [3:0] speed1,\n    input  wire [3:0] dir1,\n    input  wire [3:0] speed2,\n    input  wire [3:0] dir2,\n    input  wire [3:0] speed3,\n    input  wire [3:0] dir3,\n    output reg  [3:0] speed_out,\n    output reg  [3:0] dir_out,\n    // Fault code (2-bit):\n    // 00 = no fault\n    // 01 = fault detected (at least one copy disagrees)\n    // 10 = multiple faults (two or more copies disagree)\n    // 11 = catastrophic (all three disagree - shouldn't happen in proper majority voting)\n    output reg  [1:0] fault_code\n);\n    //==========================================================================\n    // Majority Vote (bitwise)\n    //==========================================================================\n    wire [3:0] speed_vote = (speed1 & speed2) |\n                            (speed2 & speed3) |\n                            (speed1 & speed3);\n    wire [3:0] dir_vote   = (dir1 & dir2) |\n                            (dir2 & dir3) |\n                            (dir1 & dir3);\n    \n    //==========================================================================\n    // Fault Detection (copy differs from voted result)\n    //==========================================================================\n    wire fault1 = (speed1 != speed_vote) || (dir1 != dir_vote);\n    wire fault2 = (speed2 != speed_vote) || (dir2 != dir_vote);\n    wire fault3 = (speed3 != speed_vote) || (dir3 != dir_vote);\n    \n    // Count total faults\n    wire [1:0] fault_count = {1'b0, fault1} + {1'b0, fault2} + {1'b0, fault3};\n    \n    //==========================================================================\n    // Pass-through / Vote MUX\n    //==========================================================================\n    wire [3:0] speed_mux = (state == 1'b0) ? speed1 : speed_vote;\n    wire [3:0] dir_mux   = (state == 1'b0) ? dir1   : dir_vote;\n    \n    //==========================================================================\n    // Registered Output\n    //==========================================================================\n    always @(posedge clk or posedge rst) begin\n        if (rst) begin\n            speed_out  <= 4'd0;\n            dir_out    <= 4'd0;\n            fault_code <= 2'b00;\n        end else begin\n            speed_out <= speed_mux;\n            dir_out   <= dir_mux;\n            \n            // Encode fault based on total count (only in voting mode)\n            if (state == 1'b1) begin  // Only check faults in voting mode\n                case (fault_count)\n                    2'd0:    fault_code <= 2'b00;  // No faults - all agree\n                    2'd1:    fault_code <= 2'b01;  // Single fault - one copy disagrees\n                    2'd2:    fault_code <= 2'b10;  // Two faults - two copies disagree\n                    2'd3:    fault_code <= 2'b11;  // All three disagree (catastrophic)\n                    default: fault_code <= 2'b00;\n                endcase\n            end else begin\n                fault_code <= 2'b00;  // No fault checking in pass-through mode\n            end\n        end\n    end\nendmodule",
+    "metadata": {
+      "module_name": "majority_voter",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_voting",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "ShreyasKombinadka_Dynamic-TMR-old\\src\\majority_voter.v",
+      "code_size": 3240
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for majority_voter with TMR protection.",
+    "input": "Design a radiation-hardened majority_voter using Triple Modular Redundancy (TMR) to protect against single event upsets in space applications.",
+    "output": "module majority_voter(\n    input  wire       clk,\n    input  wire       rst,        // async, active-high\n    input  wire       state,      // 0 = pass copy1, 1 = majority vote mode\n    input  wire [3:0] speed1,\n    input  wire [3:0] dir1,\n    input  wire [3:0] speed2,\n    input  wire [3:0] dir2,\n    input  wire [3:0] speed3,\n    input  wire [3:0] dir3,\n    output reg  [3:0] speed_out,\n    output reg  [3:0] dir_out,\n    // Fault code (2-bit):\n    // 00 = no fault\n    // 01 = fault detected (at least one copy disagrees)\n    // 10 = multiple faults (two or more copies disagree)\n    // 11 = catastrophic (all three disagree - shouldn't happen in proper majority voting)\n    output reg  [1:0] fault_code\n);\n    //==========================================================================\n    // Majority Vote (bitwise)\n    //==========================================================================\n    wire [3:0] speed_vote = (speed1 & speed2) |\n                            (speed2 & speed3) |\n                            (speed1 & speed3);\n    wire [3:0] dir_vote   = (dir1 & dir2) |\n                            (dir2 & dir3) |\n                            (dir1 & dir3);\n    \n    //==========================================================================\n    // Fault Detection (copy differs from voted result)\n    //==========================================================================\n    wire fault1 = (speed1 != speed_vote) || (dir1 != dir_vote);\n    wire fault2 = (speed2 != speed_vote) || (dir2 != dir_vote);\n    wire fault3 = (speed3 != speed_vote) || (dir3 != dir_vote);\n    \n    // Count total faults\n    wire [1:0] fault_count = {1'b0, fault1} + {1'b0, fault2} + {1'b0, fault3};\n    \n    //==========================================================================\n    // Pass-through / Vote MUX\n    //==========================================================================\n    wire [3:0] speed_mux = (state == 1'b0) ? speed1 : speed_vote;\n    wire [3:0] dir_mux   = (state == 1'b0) ? dir1   : dir_vote;\n    \n    //==========================================================================\n    // Registered Output\n    //==========================================================================\n    always @(posedge clk or posedge rst) begin\n        if (rst) begin\n            speed_out  <= 4'd0;\n            dir_out    <= 4'd0;\n            fault_code <= 2'b00;\n        end else begin\n            speed_out <= speed_mux;\n            dir_out   <= dir_mux;\n            \n            // Encode fault based on total count (only in voting mode)\n            if (state == 1'b1) begin  // Only check faults in voting mode\n                case (fault_count)\n                    2'd0:    fault_code <= 2'b00;  // No faults - all agree\n                    2'd1:    fault_code <= 2'b01;  // Single fault - one copy disagrees\n                    2'd2:    fault_code <= 2'b10;  // Two faults - two copies disagree\n                    2'd3:    fault_code <= 2'b11;  // All three disagree (catastrophic)\n                    default: fault_code <= 2'b00;\n                endcase\n            end else begin\n                fault_code <= 2'b00;  // No fault checking in pass-through mode\n            end\n        end\n    end\nendmodule",
+    "metadata": {
+      "module_name": "majority_voter",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_voting",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "ShreyasKombinadka_Dynamic-TMR-old\\src\\majority_voter.v",
+      "code_size": 3240
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for majority_voter with TMR protection.",
+    "input": "Create a majority voter circuit that takes three inputs and produces the majority vote output. This is a key component in TMR-based fault-tolerant systems.",
+    "output": "module majority_voter(\n    input  wire       clk,\n    input  wire       rst,        // async, active-high\n    input  wire       state,      // 0 = pass copy1, 1 = majority vote mode\n    input  wire [3:0] speed1,\n    input  wire [3:0] dir1,\n    input  wire [3:0] speed2,\n    input  wire [3:0] dir2,\n    input  wire [3:0] speed3,\n    input  wire [3:0] dir3,\n    output reg  [3:0] speed_out,\n    output reg  [3:0] dir_out,\n    // Fault code (2-bit):\n    // 00 = no fault\n    // 01 = fault detected (at least one copy disagrees)\n    // 10 = multiple faults (two or more copies disagree)\n    // 11 = catastrophic (all three disagree - shouldn't happen in proper majority voting)\n    output reg  [1:0] fault_code\n);\n    //==========================================================================\n    // Majority Vote (bitwise)\n    //==========================================================================\n    wire [3:0] speed_vote = (speed1 & speed2) |\n                            (speed2 & speed3) |\n                            (speed1 & speed3);\n    wire [3:0] dir_vote   = (dir1 & dir2) |\n                            (dir2 & dir3) |\n                            (dir1 & dir3);\n    \n    //==========================================================================\n    // Fault Detection (copy differs from voted result)\n    //==========================================================================\n    wire fault1 = (speed1 != speed_vote) || (dir1 != dir_vote);\n    wire fault2 = (speed2 != speed_vote) || (dir2 != dir_vote);\n    wire fault3 = (speed3 != speed_vote) || (dir3 != dir_vote);\n    \n    // Count total faults\n    wire [1:0] fault_count = {1'b0, fault1} + {1'b0, fault2} + {1'b0, fault3};\n    \n    //==========================================================================\n    // Pass-through / Vote MUX\n    //==========================================================================\n    wire [3:0] speed_mux = (state == 1'b0) ? speed1 : speed_vote;\n    wire [3:0] dir_mux   = (state == 1'b0) ? dir1   : dir_vote;\n    \n    //==========================================================================\n    // Registered Output\n    //==========================================================================\n    always @(posedge clk or posedge rst) begin\n        if (rst) begin\n            speed_out  <= 4'd0;\n            dir_out    <= 4'd0;\n            fault_code <= 2'b00;\n        end else begin\n            speed_out <= speed_mux;\n            dir_out   <= dir_mux;\n            \n            // Encode fault based on total count (only in voting mode)\n            if (state == 1'b1) begin  // Only check faults in voting mode\n                case (fault_count)\n                    2'd0:    fault_code <= 2'b00;  // No faults - all agree\n                    2'd1:    fault_code <= 2'b01;  // Single fault - one copy disagrees\n                    2'd2:    fault_code <= 2'b10;  // Two faults - two copies disagree\n                    2'd3:    fault_code <= 2'b11;  // All three disagree (catastrophic)\n                    default: fault_code <= 2'b00;\n                endcase\n            end else begin\n                fault_code <= 2'b00;  // No fault checking in pass-through mode\n            end\n        end\n    end\nendmodule",
+    "metadata": {
+      "module_name": "majority_voter",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_voting",
+        "voter_keyword_majority",
+        "voter_keyword_vote",
+        "tmr_module_name"
+      ],
+      "source_file": "ShreyasKombinadka_Dynamic-TMR-old\\src\\majority_voter.v",
+      "code_size": 3240
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_top with TMR protection.",
+    "input": "This is a Verilog module named 'DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_top'. The module implements Triple Modular Redundancy (TMR) for radiation hardening. A majority voter is included to mask single event upsets.",
+    "output": "module DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_top\n   (cke_o,\n    bank_o,\n    addr_o,\n    cs_o,\n    ras_o,\n    cas_o,\n    we_o,\n    dqm_o,\n    dataQ_io,\n    en_scrubbing_i,\n    en_err_test_i,\n    err_detect_o,\n    err_counter_o,\n    rst_err_counter_i,\n    scrubbing_proc_run,\n    healing_proc_run,\n    rstn_i,\n    clk_i,\n    wr_req_i,\n    rd_req_i,\n    wr_data_i,\n    rw_addr_i,\n    wr_grnt_o,\n    rd_grnt_o,\n    rd_data_o,\n    wr_op_done_o,\n    rd_op_done_o,\n    mem_ready_o,\n    ctrl_state_o);\n  output cke_o;\n  output [1:0]bank_o;\n  output [12:0]addr_o;\n  output cs_o;\n  output ras_o;\n  output cas_o;\n  output we_o;\n  output [1:0]dqm_o;\n  inout [15:0]dataQ_io;\n  input en_scrubbing_i;\n  input en_err_test_i;\n  output err_detect_o;\n  output [15:0]err_counter_o;\n  input rst_err_counter_i;\n  output scrubbing_proc_run;\n  output healing_proc_run;\n  input rstn_i;\n  input clk_i;\n  input wr_req_i;\n  input rd_req_i;\n  input [15:0]wr_data_i;\n  input [22:0]rw_addr_i;\n  output wr_grnt_o;\n  output rd_grnt_o;\n  output [15:0]rd_data_o;\n  output wr_op_done_o;\n  output rd_op_done_o;\n  output mem_ready_o;\n  output [26:0]ctrl_state_o;\n\n  wire [12:0]addr_o;\n  wire [1:0]bank_o;\n  wire cas_o;\n  wire cke_o;\n  wire clk_i;\n  wire cs_o;\n  wire [26:0]ctrl_state_o;\n  wire [15:0]dataQ_io;\n  wire [1:0]dqm_o;\n  wire en_scrubbing_i;\n  wire en_scrubbing_int;\n  wire en_voting_int;\n  wire [15:0]err_count_o;\n  wire [15:0]err_counter_o;\n  wire err_detect_o;\n  wire err_detect_o_INST_0_i_1_n_0;\n  wire err_detect_o_INST_0_i_2_n_0;\n  wire [23:0]healing_addr_o;\n  wire [15:0]healing_data_o;\n  wire healing_proc_run;\n  wire healing_wr_req_o;\n  wire mem_ready_o;\n  wire ras_o;\n  wire [15:0]rd_data_o;\n  wire [15:0]rd_data_o_1;\n  wire [15:0]rd_data_o_2;\n  wire [15:0]rd_data_o_3;\n  wire rd_done_int;\n  wire rd_grnt_int;\n  wire rd_grnt_o;\n  wire rd_op_done_o;\n  wire rd_req_i;\n  wire rst_err_counter_i;\n  wire rstn_i;\n  wire [23:0]rw_addr_feedback_o;\n  wire [22:0]rw_addr_i;\n  wire scrub_rd_req_o;\n  wire [23:0]scrubbing_addr_o;\n  wire scrubbing_proc_run;\n  wire we_o;\n  wire [15:0]wr_data_i;\n  wire wr_done_int;\n  wire wr_grnt_int;\n  wire wr_grnt_o;\n  wire wr_op_done_o;\n  wire wr_req_i;\n  wire [2:0]NLW_sdram_ctrl_tmr_healer_inst_healing_state_o_UNCONNECTED;\n  wire [2:0]NLW_sdram_ctrl_tmr_scrubber_inst_scrubbing_state_o_UNCONNECTED;\n\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0\n       (.I0(err_count_o[2]),\n        .I1(err_count_o[3]),\n        .I2(err_count_o[0]),\n        .I3(err_count_o[1]),\n        .I4(err_detect_o_INST_0_i_1_n_0),\n        .I5(err_detect_o_INST_0_i_2_n_0),\n        .O(err_detect_o));\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0_i_1\n       (.I0(err_count_o[14]),\n        .I1(err_count_o[15]),\n        .I2(err_count_o[12]),\n        .I3(err_count_o[13]),\n        .I4(err_count_o[11]),\n        .I5(err_count_o[10]),\n        .O(err_detect_o_INST_0_i_1_n_0));\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0_i_2\n       (.I0(err_count_o[8]),\n        .I1(err_count_o[9]),\n        .I2(err_count_o[6]),\n        .I3(err_count_o[7]),\n        .I4(err_count_o[5]),\n        .I5(err_count_o[4]),\n        .O(err_detect_o_INST_0_i_2_n_0));\n  DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr sdram_ctrl_inst\n       (.Q(rw_addr_feedback_o),\n        .addr_o(addr_o),\n        .bank_o(bank_o),\n        .cas_o(cas_o),\n        .cke_o(cke_o),\n        .clk_i(clk_i),\n        .cs_o(cs_o),\n        .ctrl_state_o(ctrl_state_o),\n        .\\current_err_count_reg[3] (en_voting_int),\n        .\\current_rd_data_reg[15] (rd_data_o_1),\n        .\\current_rd_data_reg[15]_0 (rd_data_o_2),\n        .\\current_rd_data_reg[15]_1 (rd_data_o_3),\n        .dataQ_io(dataQ_io),\n        .dqm_o(dqm_o),\n        .en_i(en_scrubbing_int),\n        .en_scrubbing_i(en_scrubbing_i),\n        .healing_addr_o(healing_addr_o),\n        .healing_data_o(healing_data_o),\n        .healing_o(healing_proc_run),\n        .healing_wr_req_o(healing_wr_req_o),\n        .mem_ready_o(mem_ready_o),\n        .ras_o(ras_o),\n        .rd_done_int(rd_done_int),\n        .rd_grnt_int(rd_grnt_int),\n        .rd_grnt_o(rd_grnt_o),\n        .rd_op_done_o(rd_op_done_o),\n        .rd_req_i(rd_req_i),\n        .rstn_i(rstn_i),\n        .rw_addr_i(rw_addr_i),\n        .scrub_rd_req_o(scrub_rd_req_o),\n        .scrubbing_addr_o(scrubbing_addr_o),\n        .scrubbing_o(scrubbing_proc_run),\n        .we_o(we_o),\n        .wr_data_i(wr_data_i),\n        .wr_done_i(wr_done_int),\n        .wr_grnt_int(wr_grnt_int),\n        .wr_grnt_o(wr_grnt_o),\n        .wr_op_done_o(wr_op_done_o),\n        .wr_req_i(wr_req_i));\n  (* BANK_WIDTH = \"2\" *) \n  (* COLS_WIDTH = \"9\" *) \n  (* DATA_WIDTH = \"16\" *) \n  (* DQM_WIDTH = \"2\" *) \n  (* RAM_BANKS = \"4\" *) \n  (* RAM_COLS = \"512\" *) \n  (* RAM_ROWS = \"8192\" *) \n  (* ROW_WIDTH = \"13\" *) \n  (* TMR_COLS = \"384\" *) \n  DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_healer sdram_ctrl_tmr_healer_inst\n       (.clk_i(clk_i),\n        .error_count_o(err_counter_o),\n        .feedback_addr_i(rw_addr_feedback_o),\n        .healing_addr_o(healing_addr_o),\n        .healing_data_o(healing_data_o),\n        .healing_o(healing_proc_run),\n        .healing_state_o(NLW_sdram_ctrl_tmr_healer_inst_healing_state_o_UNCONNECTED[2:0]),\n        .healing_wr_req_o(healing_wr_req_o),\n        .mem_ready_i(mem_ready_o),\n        .rst_err_counter_i(rst_err_counter_i),\n        .rstn_i(rstn_i),\n        .voted_data_i(rd_data_o),\n        .voted_error_count_i(err_count_o),\n        .wr_done_i(wr_done_int),\n        .wr_grnt_i(wr_grnt_int));\n  (* BANK_WIDTH = \"2\" *) \n  (* COLS_WIDTH = \"9\" *) \n  (* DATA_WIDTH = \"16\" *) \n  (* DQM_WIDTH = \"2\" *) \n  (* RAM_BANKS = \"4\" *) \n  (* RAM_COLS = \"512\" *) \n  (* RAM_ROWS = \"8192\" *) \n  (* ROW_WIDTH = \"13\" *) \n  (* SCRUBBER_WAIT_CYCLES = \"64\" *) \n  (* TMR_COLS = \"384\" *) \n  DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_scrubber sdram_ctrl_tmr_scrubber_inst\n       (.clk_i(clk_i),\n        .en_i(en_scrubbing_int),\n        .mem_ready_i(mem_ready_o),\n        .rd_done_i(rd_done_int),\n        .rd_grnt_i(rd_grnt_int),\n        .rstn_i(rstn_i),\n        .scrub_rd_req_o(scrub_rd_req_o),\n        .scrubbing_addr_o(scrubbing_addr_o),\n        .scrubbing_o(scrubbing_proc_run),\n        .scrubbing_state_o(NLW_sdram_ctrl_tmr_scrubber_inst_scrubbing_state_o_UNCONNECTED[2:0]));\n  (* DATA_WIDTH = \"16\" *) \n  (* GEN_ERR_INJ = \"FALSE\" *) \n  DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_tmr_voter tmr_voter_inst\n       (.clk_i(clk_i),\n        .en_err_test_i(1'b0),\n        .en_i(en_voting_int),\n        .err_count_o(err_count_o),\n        .rd_data_1_i(rd_data_o_1),\n        .rd_data_2_i(rd_data_o_2),\n        .rd_data_3_i(rd_data_o_3),\n        .voted_data_o(rd_data_o));\nendmodule",
+    "metadata": {
+      "module_name": "DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_top",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_voting",
+        "voter_keyword_vote",
+        "tmr_in_comments",
+        "tmr_module_name"
+      ],
+      "source_file": "egk696_EDAC_SDRAM_Controller\\Xilinx\\artix_sdram_demo\\artix_sdram_demo.srcs\\sources_1\\bd\\DemoSDRAM\\ip\\DemoSDRAM_sdram_ctrl_tmr_avalon_0_0\\DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sim_netlist.v",
+      "code_size": 6692
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_top with TMR protection.",
+    "input": "This is a Verilog module named 'DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_top'.",
+    "output": "module DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_top\n   (cke_o,\n    bank_o,\n    addr_o,\n    cs_o,\n    ras_o,\n    cas_o,\n    we_o,\n    dqm_o,\n    dataQ_io,\n    en_scrubbing_i,\n    en_err_test_i,\n    err_detect_o,\n    err_counter_o,\n    rst_err_counter_i,\n    scrubbing_proc_run,\n    healing_proc_run,\n    rstn_i,\n    clk_i,\n    wr_req_i,\n    rd_req_i,\n    wr_data_i,\n    rw_addr_i,\n    wr_grnt_o,\n    rd_grnt_o,\n    rd_data_o,\n    wr_op_done_o,\n    rd_op_done_o,\n    mem_ready_o,\n    ctrl_state_o);\n  output cke_o;\n  output [1:0]bank_o;\n  output [12:0]addr_o;\n  output cs_o;\n  output ras_o;\n  output cas_o;\n  output we_o;\n  output [1:0]dqm_o;\n  inout [15:0]dataQ_io;\n  input en_scrubbing_i;\n  input en_err_test_i;\n  output err_detect_o;\n  output [15:0]err_counter_o;\n  input rst_err_counter_i;\n  output scrubbing_proc_run;\n  output healing_proc_run;\n  input rstn_i;\n  input clk_i;\n  input wr_req_i;\n  input rd_req_i;\n  input [15:0]wr_data_i;\n  input [22:0]rw_addr_i;\n  output wr_grnt_o;\n  output rd_grnt_o;\n  output [15:0]rd_data_o;\n  output wr_op_done_o;\n  output rd_op_done_o;\n  output mem_ready_o;\n  output [26:0]ctrl_state_o;\n\n  wire [12:0]addr_o;\n  wire [1:0]bank_o;\n  wire cas_o;\n  wire cke_o;\n  wire clk_i;\n  wire cs_o;\n  wire [26:0]ctrl_state_o;\n  wire [15:0]dataQ_io;\n  wire [1:0]dqm_o;\n  wire en_scrubbing_i;\n  wire en_scrubbing_int;\n  wire en_voting_int;\n  wire [15:0]err_count_o;\n  wire [15:0]err_counter_o;\n  wire err_detect_o;\n  wire err_detect_o_INST_0_i_1_n_0;\n  wire err_detect_o_INST_0_i_2_n_0;\n  wire [23:0]healing_addr_o;\n  wire [15:0]healing_data_o;\n  wire healing_proc_run;\n  wire healing_wr_req_o;\n  wire mem_ready_o;\n  wire ras_o;\n  wire [15:0]rd_data_o;\n  wire [15:0]rd_data_o_1;\n  wire [15:0]rd_data_o_2;\n  wire [15:0]rd_data_o_3;\n  wire rd_done_int;\n  wire rd_grnt_int;\n  wire rd_grnt_o;\n  wire rd_op_done_o;\n  wire rd_req_i;\n  wire rst_err_counter_i;\n  wire rstn_i;\n  wire [23:0]rw_addr_feedback_o;\n  wire [22:0]rw_addr_i;\n  wire scrub_rd_req_o;\n  wire [23:0]scrubbing_addr_o;\n  wire scrubbing_proc_run;\n  wire we_o;\n  wire [15:0]wr_data_i;\n  wire wr_done_int;\n  wire wr_grnt_int;\n  wire wr_grnt_o;\n  wire wr_op_done_o;\n  wire wr_req_i;\n  wire [2:0]NLW_sdram_ctrl_tmr_healer_inst_healing_state_o_UNCONNECTED;\n  wire [2:0]NLW_sdram_ctrl_tmr_scrubber_inst_scrubbing_state_o_UNCONNECTED;\n\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0\n       (.I0(err_count_o[2]),\n        .I1(err_count_o[3]),\n        .I2(err_count_o[0]),\n        .I3(err_count_o[1]),\n        .I4(err_detect_o_INST_0_i_1_n_0),\n        .I5(err_detect_o_INST_0_i_2_n_0),\n        .O(err_detect_o));\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0_i_1\n       (.I0(err_count_o[14]),\n        .I1(err_count_o[15]),\n        .I2(err_count_o[12]),\n        .I3(err_count_o[13]),\n        .I4(err_count_o[11]),\n        .I5(err_count_o[10]),\n        .O(err_detect_o_INST_0_i_1_n_0));\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0_i_2\n       (.I0(err_count_o[8]),\n        .I1(err_count_o[9]),\n        .I2(err_count_o[6]),\n        .I3(err_count_o[7]),\n        .I4(err_count_o[5]),\n        .I5(err_count_o[4]),\n        .O(err_detect_o_INST_0_i_2_n_0));\n  DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr sdram_ctrl_inst\n       (.Q(rw_addr_feedback_o),\n        .addr_o(addr_o),\n        .bank_o(bank_o),\n        .cas_o(cas_o),\n        .cke_o(cke_o),\n        .clk_i(clk_i),\n        .cs_o(cs_o),\n        .ctrl_state_o(ctrl_state_o),\n        .\\current_err_count_reg[3] (en_voting_int),\n        .\\current_rd_data_reg[15] (rd_data_o_1),\n        .\\current_rd_data_reg[15]_0 (rd_data_o_2),\n        .\\current_rd_data_reg[15]_1 (rd_data_o_3),\n        .dataQ_io(dataQ_io),\n        .dqm_o(dqm_o),\n        .en_i(en_scrubbing_int),\n        .en_scrubbing_i(en_scrubbing_i),\n        .healing_addr_o(healing_addr_o),\n        .healing_data_o(healing_data_o),\n        .healing_o(healing_proc_run),\n        .healing_wr_req_o(healing_wr_req_o),\n        .mem_ready_o(mem_ready_o),\n        .ras_o(ras_o),\n        .rd_done_int(rd_done_int),\n        .rd_grnt_int(rd_grnt_int),\n        .rd_grnt_o(rd_grnt_o),\n        .rd_op_done_o(rd_op_done_o),\n        .rd_req_i(rd_req_i),\n        .rstn_i(rstn_i),\n        .rw_addr_i(rw_addr_i),\n        .scrub_rd_req_o(scrub_rd_req_o),\n        .scrubbing_addr_o(scrubbing_addr_o),\n        .scrubbing_o(scrubbing_proc_run),\n        .we_o(we_o),\n        .wr_data_i(wr_data_i),\n        .wr_done_i(wr_done_int),\n        .wr_grnt_int(wr_grnt_int),\n        .wr_grnt_o(wr_grnt_o),\n        .wr_op_done_o(wr_op_done_o),\n        .wr_req_i(wr_req_i));\n  (* BANK_WIDTH = \"2\" *) \n  (* COLS_WIDTH = \"9\" *) \n  (* DATA_WIDTH = \"16\" *) \n  (* DQM_WIDTH = \"2\" *) \n  (* RAM_BANKS = \"4\" *) \n  (* RAM_COLS = \"512\" *) \n  (* RAM_ROWS = \"8192\" *) \n  (* ROW_WIDTH = \"13\" *) \n  (* TMR_COLS = \"384\" *) \n  DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_healer sdram_ctrl_tmr_healer_inst\n       (.clk_i(clk_i),\n        .error_count_o(err_counter_o),\n        .feedback_addr_i(rw_addr_feedback_o),\n        .healing_addr_o(healing_addr_o),\n        .healing_data_o(healing_data_o),\n        .healing_o(healing_proc_run),\n        .healing_state_o(NLW_sdram_ctrl_tmr_healer_inst_healing_state_o_UNCONNECTED[2:0]),\n        .healing_wr_req_o(healing_wr_req_o),\n        .mem_ready_i(mem_ready_o),\n        .rst_err_counter_i(rst_err_counter_i),\n        .rstn_i(rstn_i),\n        .voted_data_i(rd_data_o),\n        .voted_error_count_i(err_count_o),\n        .wr_done_i(wr_done_int),\n        .wr_grnt_i(wr_grnt_int));\n  (* BANK_WIDTH = \"2\" *) \n  (* COLS_WIDTH = \"9\" *) \n  (* DATA_WIDTH = \"16\" *) \n  (* DQM_WIDTH = \"2\" *) \n  (* RAM_BANKS = \"4\" *) \n  (* RAM_COLS = \"512\" *) \n  (* RAM_ROWS = \"8192\" *) \n  (* ROW_WIDTH = \"13\" *) \n  (* SCRUBBER_WAIT_CYCLES = \"64\" *) \n  (* TMR_COLS = \"384\" *) \n  DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_scrubber sdram_ctrl_tmr_scrubber_inst\n       (.clk_i(clk_i),\n        .en_i(en_scrubbing_int),\n        .mem_ready_i(mem_ready_o),\n        .rd_done_i(rd_done_int),\n        .rd_grnt_i(rd_grnt_int),\n        .rstn_i(rstn_i),\n        .scrub_rd_req_o(scrub_rd_req_o),\n        .scrubbing_addr_o(scrubbing_addr_o),\n        .scrubbing_o(scrubbing_proc_run),\n        .scrubbing_state_o(NLW_sdram_ctrl_tmr_scrubber_inst_scrubbing_state_o_UNCONNECTED[2:0]));\n  (* DATA_WIDTH = \"16\" *) \n  (* GEN_ERR_INJ = \"FALSE\" *) \n  DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_tmr_voter tmr_voter_inst\n       (.clk_i(clk_i),\n        .en_err_test_i(1'b0),\n        .en_i(en_voting_int),\n        .err_count_o(err_count_o),\n        .rd_data_1_i(rd_data_o_1),\n        .rd_data_2_i(rd_data_o_2),\n        .rd_data_3_i(rd_data_o_3),\n        .voted_data_o(rd_data_o));\nendmodule",
+    "metadata": {
+      "module_name": "DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_top",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_voting",
+        "voter_keyword_vote",
+        "tmr_in_comments",
+        "tmr_module_name"
+      ],
+      "source_file": "egk696_EDAC_SDRAM_Controller\\Xilinx\\artix_sdram_demo\\artix_sdram_demo.srcs\\sources_1\\bd\\DemoSDRAM\\ip\\DemoSDRAM_sdram_ctrl_tmr_avalon_0_0\\DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sim_netlist.v",
+      "code_size": 6692
+    }
+  },
+  {
+    "instruction": "Generate a radiation-hardened Verilog module for DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_top with TMR protection.",
+    "input": "Design a radiation-hardened DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_top using Triple Modular Redundancy (TMR) to protect against single event upsets in space applications.",
+    "output": "module DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_top\n   (cke_o,\n    bank_o,\n    addr_o,\n    cs_o,\n    ras_o,\n    cas_o,\n    we_o,\n    dqm_o,\n    dataQ_io,\n    en_scrubbing_i,\n    en_err_test_i,\n    err_detect_o,\n    err_counter_o,\n    rst_err_counter_i,\n    scrubbing_proc_run,\n    healing_proc_run,\n    rstn_i,\n    clk_i,\n    wr_req_i,\n    rd_req_i,\n    wr_data_i,\n    rw_addr_i,\n    wr_grnt_o,\n    rd_grnt_o,\n    rd_data_o,\n    wr_op_done_o,\n    rd_op_done_o,\n    mem_ready_o,\n    ctrl_state_o);\n  output cke_o;\n  output [1:0]bank_o;\n  output [12:0]addr_o;\n  output cs_o;\n  output ras_o;\n  output cas_o;\n  output we_o;\n  output [1:0]dqm_o;\n  inout [15:0]dataQ_io;\n  input en_scrubbing_i;\n  input en_err_test_i;\n  output err_detect_o;\n  output [15:0]err_counter_o;\n  input rst_err_counter_i;\n  output scrubbing_proc_run;\n  output healing_proc_run;\n  input rstn_i;\n  input clk_i;\n  input wr_req_i;\n  input rd_req_i;\n  input [15:0]wr_data_i;\n  input [22:0]rw_addr_i;\n  output wr_grnt_o;\n  output rd_grnt_o;\n  output [15:0]rd_data_o;\n  output wr_op_done_o;\n  output rd_op_done_o;\n  output mem_ready_o;\n  output [26:0]ctrl_state_o;\n\n  wire [12:0]addr_o;\n  wire [1:0]bank_o;\n  wire cas_o;\n  wire cke_o;\n  wire clk_i;\n  wire cs_o;\n  wire [26:0]ctrl_state_o;\n  wire [15:0]dataQ_io;\n  wire [1:0]dqm_o;\n  wire en_scrubbing_i;\n  wire en_scrubbing_int;\n  wire en_voting_int;\n  wire [15:0]err_count_o;\n  wire [15:0]err_counter_o;\n  wire err_detect_o;\n  wire err_detect_o_INST_0_i_1_n_0;\n  wire err_detect_o_INST_0_i_2_n_0;\n  wire [23:0]healing_addr_o;\n  wire [15:0]healing_data_o;\n  wire healing_proc_run;\n  wire healing_wr_req_o;\n  wire mem_ready_o;\n  wire ras_o;\n  wire [15:0]rd_data_o;\n  wire [15:0]rd_data_o_1;\n  wire [15:0]rd_data_o_2;\n  wire [15:0]rd_data_o_3;\n  wire rd_done_int;\n  wire rd_grnt_int;\n  wire rd_grnt_o;\n  wire rd_op_done_o;\n  wire rd_req_i;\n  wire rst_err_counter_i;\n  wire rstn_i;\n  wire [23:0]rw_addr_feedback_o;\n  wire [22:0]rw_addr_i;\n  wire scrub_rd_req_o;\n  wire [23:0]scrubbing_addr_o;\n  wire scrubbing_proc_run;\n  wire we_o;\n  wire [15:0]wr_data_i;\n  wire wr_done_int;\n  wire wr_grnt_int;\n  wire wr_grnt_o;\n  wire wr_op_done_o;\n  wire wr_req_i;\n  wire [2:0]NLW_sdram_ctrl_tmr_healer_inst_healing_state_o_UNCONNECTED;\n  wire [2:0]NLW_sdram_ctrl_tmr_scrubber_inst_scrubbing_state_o_UNCONNECTED;\n\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0\n       (.I0(err_count_o[2]),\n        .I1(err_count_o[3]),\n        .I2(err_count_o[0]),\n        .I3(err_count_o[1]),\n        .I4(err_detect_o_INST_0_i_1_n_0),\n        .I5(err_detect_o_INST_0_i_2_n_0),\n        .O(err_detect_o));\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0_i_1\n       (.I0(err_count_o[14]),\n        .I1(err_count_o[15]),\n        .I2(err_count_o[12]),\n        .I3(err_count_o[13]),\n        .I4(err_count_o[11]),\n        .I5(err_count_o[10]),\n        .O(err_detect_o_INST_0_i_1_n_0));\n  LUT6 #(\n    .INIT(64'hFFFFFFFFFFFFFFFE)) \n    err_detect_o_INST_0_i_2\n       (.I0(err_count_o[8]),\n        .I1(err_count_o[9]),\n        .I2(err_count_o[6]),\n        .I3(err_count_o[7]),\n        .I4(err_count_o[5]),\n        .I5(err_count_o[4]),\n        .O(err_detect_o_INST_0_i_2_n_0));\n  DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr sdram_ctrl_inst\n       (.Q(rw_addr_feedback_o),\n        .addr_o(addr_o),\n        .bank_o(bank_o),\n        .cas_o(cas_o),\n        .cke_o(cke_o),\n        .clk_i(clk_i),\n        .cs_o(cs_o),\n        .ctrl_state_o(ctrl_state_o),\n        .\\current_err_count_reg[3] (en_voting_int),\n        .\\current_rd_data_reg[15] (rd_data_o_1),\n        .\\current_rd_data_reg[15]_0 (rd_data_o_2),\n        .\\current_rd_data_reg[15]_1 (rd_data_o_3),\n        .dataQ_io(dataQ_io),\n        .dqm_o(dqm_o),\n        .en_i(en_scrubbing_int),\n        .en_scrubbing_i(en_scrubbing_i),\n        .healing_addr_o(healing_addr_o),\n        .healing_data_o(healing_data_o),\n        .healing_o(healing_proc_run),\n        .healing_wr_req_o(healing_wr_req_o),\n        .mem_ready_o(mem_ready_o),\n        .ras_o(ras_o),\n        .rd_done_int(rd_done_int),\n        .rd_grnt_int(rd_grnt_int),\n        .rd_grnt_o(rd_grnt_o),\n        .rd_op_done_o(rd_op_done_o),\n        .rd_req_i(rd_req_i),\n        .rstn_i(rstn_i),\n        .rw_addr_i(rw_addr_i),\n        .scrub_rd_req_o(scrub_rd_req_o),\n        .scrubbing_addr_o(scrubbing_addr_o),\n        .scrubbing_o(scrubbing_proc_run),\n        .we_o(we_o),\n        .wr_data_i(wr_data_i),\n        .wr_done_i(wr_done_int),\n        .wr_grnt_int(wr_grnt_int),\n        .wr_grnt_o(wr_grnt_o),\n        .wr_op_done_o(wr_op_done_o),\n        .wr_req_i(wr_req_i));\n  (* BANK_WIDTH = \"2\" *) \n  (* COLS_WIDTH = \"9\" *) \n  (* DATA_WIDTH = \"16\" *) \n  (* DQM_WIDTH = \"2\" *) \n  (* RAM_BANKS = \"4\" *) \n  (* RAM_COLS = \"512\" *) \n  (* RAM_ROWS = \"8192\" *) \n  (* ROW_WIDTH = \"13\" *) \n  (* TMR_COLS = \"384\" *) \n  DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_healer sdram_ctrl_tmr_healer_inst\n       (.clk_i(clk_i),\n        .error_count_o(err_counter_o),\n        .feedback_addr_i(rw_addr_feedback_o),\n        .healing_addr_o(healing_addr_o),\n        .healing_data_o(healing_data_o),\n        .healing_o(healing_proc_run),\n        .healing_state_o(NLW_sdram_ctrl_tmr_healer_inst_healing_state_o_UNCONNECTED[2:0]),\n        .healing_wr_req_o(healing_wr_req_o),\n        .mem_ready_i(mem_ready_o),\n        .rst_err_counter_i(rst_err_counter_i),\n        .rstn_i(rstn_i),\n        .voted_data_i(rd_data_o),\n        .voted_error_count_i(err_count_o),\n        .wr_done_i(wr_done_int),\n        .wr_grnt_i(wr_grnt_int));\n  (* BANK_WIDTH = \"2\" *) \n  (* COLS_WIDTH = \"9\" *) \n  (* DATA_WIDTH = \"16\" *) \n  (* DQM_WIDTH = \"2\" *) \n  (* RAM_BANKS = \"4\" *) \n  (* RAM_COLS = \"512\" *) \n  (* RAM_ROWS = \"8192\" *) \n  (* ROW_WIDTH = \"13\" *) \n  (* SCRUBBER_WAIT_CYCLES = \"64\" *) \n  (* TMR_COLS = \"384\" *) \n  DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_scrubber sdram_ctrl_tmr_scrubber_inst\n       (.clk_i(clk_i),\n        .en_i(en_scrubbing_int),\n        .mem_ready_i(mem_ready_o),\n        .rd_done_i(rd_done_int),\n        .rd_grnt_i(rd_grnt_int),\n        .rstn_i(rstn_i),\n        .scrub_rd_req_o(scrub_rd_req_o),\n        .scrubbing_addr_o(scrubbing_addr_o),\n        .scrubbing_o(scrubbing_proc_run),\n        .scrubbing_state_o(NLW_sdram_ctrl_tmr_scrubber_inst_scrubbing_state_o_UNCONNECTED[2:0]));\n  (* DATA_WIDTH = \"16\" *) \n  (* GEN_ERR_INJ = \"FALSE\" *) \n  DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_tmr_voter tmr_voter_inst\n       (.clk_i(clk_i),\n        .en_err_test_i(1'b0),\n        .en_i(en_voting_int),\n        .err_count_o(err_count_o),\n        .rd_data_1_i(rd_data_o_1),\n        .rd_data_2_i(rd_data_o_2),\n        .rd_data_3_i(rd_data_o_3),\n        .voted_data_o(rd_data_o));\nendmodule",
+    "metadata": {
+      "module_name": "DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sdram_ctrl_tmr_top",
+      "tmr_score": 1.0,
+      "tmr_patterns": [
+        "voter_keyword_voter",
+        "voter_keyword_voting",
+        "voter_keyword_vote",
+        "tmr_in_comments",
+        "tmr_module_name"
+      ],
+      "source_file": "egk696_EDAC_SDRAM_Controller\\Xilinx\\artix_sdram_demo\\artix_sdram_demo.srcs\\sources_1\\bd\\DemoSDRAM\\ip\\DemoSDRAM_sdram_ctrl_tmr_avalon_0_0\\DemoSDRAM_sdram_ctrl_tmr_avalon_0_0_sim_netlist.v",
+      "code_size": 6692
+    }
+  }
+]
